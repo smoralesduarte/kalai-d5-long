@@ -1,0 +1,210 @@
+\chapter{Flag identities, rigidity and the global range}\label{chap:counting}
+
+This chapter collects the global relations among face numbers on which all later arguments rest.
+A \emph{five-polytope with core point $c$} is a polytope $P$ in a five-dimensional real vector space
+such that for every vector $v$ some $c+tv$, $t>0$, lies in $P$; then $Q=(P-c)^\circ$. A
+\emph{centrally symmetric five-polytope} is a full-dimensional polytope in a five-dimensional space,
+centrally symmetric about $0$, with $Q=P^\circ$. We write $f_i=f_i(P)$, $f_S$ for the number of
+chains of faces of $P$ with dimension set $S$, and use $n,m,N,x,y,E$ as in the introduction. All
+quantities are integers.
+
+\section{Euler compression and antipodal parity}
+
+\begin{lemma}[Euler compression]\label{lem:cnt-euler}
+\lean{KalaiD5.PolytopeSet.euler_five, KalaiD5.PolytopeSet.faceCount_eq_ledger, KalaiD5.PolytopeSet.excess_eq_ledger}
+\leanok
+\uses{def:fv, def:excess, def:polar, lem:polar-count}
+If $\dim\aff P=5$ then $f_0-f_1+f_2-f_3+f_4=2$. A five-polytope with core point satisfies
+$\sface(P)=3+5N+E$ and $E=2(f_1+f_3)-5N=2f_2-3N-4$.
+\end{lemma}
+\begin{proof}\leanok
+Euler's relation $\sum_K(-1)^{\operatorname{rk}K}=0$ over the faces of a nonempty polytope is proved by
+sweeping a generic linear functional across it; it holds on every interval $[F,G]$ of the face
+lattice, which is again the face lattice of a polytope. Polarity gives $f_0(Q)=f_4$, $f_1(Q)=f_3$;
+substitute $f_1+f_3=N+f_2-2$ into $\sface(P)=1+N+f_1+f_2+f_3$ and into $E$.
+\end{proof}
+
+\begin{lemma}[Evenness of face numbers]\label{lem:even-ranks}
+\lean{KalaiD5.CentralAt.even_natCard_rank, KalaiD5.CentralAt.even_natCard_rank_polar}
+\leanok
+\uses{def:face, def:rank, def:polytope}
+Let $P$ be any subset of a real vector space, centrally symmetric about $0$. For $1\le k\le\dim\aff P$
+the number of faces of $P$ of rank $k$ is even. If $P$ is a full-dimensional polytope, the same holds
+for $P^\circ$ and $1\le k\le\dim P$.
+\end{lemma}
+\begin{proof}\leanok
+$G\mapsto-G$ is an involution of the faces of rank $k$. A fixed face $G=-G\ne\emptyset$ contains the
+centre $0$, an interior point of $P$ relative to $\aff P$, so $G=P$ has rank $\dim P+1$. For $P^\circ$
+use the rank reversal of polarity.
+\end{proof}
+
+\begin{lemma}[Face count modulo four]\label{lem:mod-four}
+\lean{KalaiD5.CentralAt.faceCount_mod_four, KalaiD5.PolytopeSet.faceCount_eq_of_finrank_eq_five, KalaiD5.CentralAt.excess_modEq_four, KalaiD5.CentralAt.excess_eq_deficit}
+\leanok
+\uses{lem:even-ranks, lem:cnt-euler}
+Let $P$ be a polytope centrally symmetric about $0$ with $\dim\aff P=5$. Then
+$\sface(P)=2(f_0+f_2+f_4)-1\equiv3\pmod4$. If $P$ is a centrally symmetric five-polytope, then
+moreover $x\equiv n$, $y\equiv m$, $E\equiv N\pmod4$, and the face deficit $q=(243-\sface(P))/4$ is an
+integer with $E=240-5N-4q$.
+\end{lemma}
+\begin{proof}\leanok
+Add Euler's relation to $\sface(P)=1+f_0+\dots+f_4$; then $f_0,f_2,f_4$ are even. Also $x=2f_1-5n$
+with $f_1,n$ even, likewise for $Q$; the last identity is Lemma~\ref{lem:cnt-euler}.
+\end{proof}
+So a polytope violating the bound has $\sface(P)\le239$, that is $q\ge1$.
+
+\section{Flags, the polygon defect and the exact global slack}
+
+For a $2$-face $C$ of $P$ let $\varphi(C)$ be the number of facets containing $C$, and define the
+\emph{polygon defect} $V=\sum_{\dim C=2}(f_0(C)-3)(\varphi(C)-3)$.
+
+\begin{lemma}[Interval Euler identities and the polygon defect]\label{lem:cnt-flags}
+\lean{KalaiD5.PolytopeSet.finsum_Icc_neg_one_pow_rank, KalaiD5.PolytopeSet.natCard_flag_one_four_eq, KalaiD5.PolytopeSet.natCard_flag_zero_three_eq, KalaiD5.PolytopeSet.natCard_flag_zero_two_four_eq, KalaiD5.PolytopeSet.finsum_polygonDefect_eq_flags, KalaiD5.PolytopeSet.finsum_polygonDefect_polar_eq_sub, KalaiD5.PolytopeSet.finsum_polygonDefect_nonneg, KalaiD5.CentralAt.even_finsum_polygonDefect}
+\leanok
+\uses{lem:cnt-euler, def:polar}
+If $\dim\aff P=5$: $f_{14}=f_{04}+f_{24}-2f_3$, $f_{03}=f_{04}+f_{02}-2f_1$, $f_{024}=2f_{14}+2f_{03}-2f_{04}$,
+and $V=f_{024}-3f_{02}-3f_{24}+9f_2$. For a five-polytope with core point, $\varphi(C)=f_0(C^*)$ for the
+dual $2$-face $C^*$ of $Q$, and every summand of $V$ is $\ge0$. For a centrally symmetric
+five-polytope, $V$ is even.
+\end{lemma}
+\begin{proof}\leanok
+Sum Euler's relation of each facet, of the intervals $[v,P]$ for vertices $v$, and of the
+intervals $[v,F]$ for vertex--facet pairs; expand $V$ and count flags. A polygon has $\ge3$ vertices,
+and a $2$-face of a five-polytope lies in $\ge3$ facets. For evenness, $C\mapsto-C$ is a
+fixed-point-free involution preserving both factors.
+\end{proof}
+
+\begin{theorem}[Exact global slack]\label{thm:global-slack}
+\lean{KalaiD5.PolytopeSet.three_mul_excess_slack, KalaiD5.PolytopeSet.natCard_flag_one_four_sub_eq_finsum, KalaiD5.PolytopeSet.sub_twelve_le_excess, KalaiD5.PolytopeSet.excess_eq_sub_twelve_iff}
+\leanok
+\uses{lem:cnt-flags, lem:cnt-euler}
+For a five-polytope with core point,
+$3(E-N+12)=2V+2(f_{14}-2f_{04})+2(f_{03}-2f_{04})$, where $f_{14}-2f_{04}=\sum_F(f_1(F)-2f_0(F))$ over
+the facets of $P$, and $f_{03}-2f_{04}$ is the same sum over the facets of $Q$. All terms are $\ge0$, so
+$E\ge N-12$, with equality iff all facets of $P$ and $Q$ are simple and, for every $2$-face $C$, $C$ or
+$C^*$ is a triangle.
+\end{theorem}
+\begin{proof}\leanok
+Lemma~\ref{lem:cnt-flags} gives $V+(f_{14}-2f_{04})+(f_{03}-2f_{04})
+=9f_2-6(f_1+f_3)=3f_2-6N+12=\tfrac32(E-N+12)$. Every vertex of a four-polytope $F$ has degree $\ge4$,
+so $f_1(F)\ge2f_0(F)$, with equality iff $F$ is simple. This is the flag inequality of
+\cite[Theorem 7.1]{Kalai} and \cite[Section 6.1]{Werner} with its remainder kept; central symmetry is not used.
+\end{proof}
+
+For a centrally symmetric five-polytope let $r_P=\sum_{\{F,-F\}}(f_1(F)-2f_0(F))$, one term per
+antipodal pair of facets, and define $r_Q$ likewise.
+
+\begin{corollary}[Upper range]\label{cor:N-upper}
+\lean{KalaiD5.PolytopeSet.six_mul_sub_nine_le_faceCount, KalaiD5.PolytopeSet.le_forty_two_of_faceCount_le, KalaiD5.CentralAt.slack_budget, KalaiD5.CentralAt.finsum_pairCharge_nonneg, KalaiD5.CentralAt.natCard_vertices_add_facets_le_forty_of_faceCount_le}
+\leanok
+\uses{thm:global-slack, lem:mod-four, lem:even-ranks}
+A five-polytope with core point has $\sface(P)\ge6N-9$, so $\sface(P)\le243$ implies $N\le42$. A
+centrally symmetric five-polytope satisfies the slack budget $2r_P+2r_Q+V+6q=378-9N$ with
+$r_P,r_Q\ge0$; hence $\sface(P)\le239$ implies $N\le40$.
+\end{corollary}
+\begin{proof}\leanok
+Insert $E\ge N-12$ into $\sface(P)=3+5N+E$. Next, $f_{14}-2f_{04}=2r_P$ since $F$ and $-F$ have equal
+counts; insert $E=240-5N-4q$ into Theorem~\ref{thm:global-slack}. Then $q\ge1$ and $V\ge0$ give
+$9N\le372$, and $N$ is even.
+\end{proof}
+
+\section{Rigidity and the antipodal stress sectors}
+
+\begin{definition}[Triangulated $2$-skeleton, stresses, toric $g_2$]\label{def:cnt-skeleton}
+\lean{KalaiD5.ApexChoice, KalaiD5.twoSkeleton, KalaiD5.stressSpace, KalaiD5.rowspace, KalaiD5.eqLoads, KalaiD5.toricG2, KalaiD5.toricTau}
+\leanok
+\uses{def:face}
+An apex choice picks a vertex of each $2$-face of a polytope $R$. The framework $B_R$ consists of the
+edges of $R$ and the fan diagonals from the apex in each $2$-face, at the actual coordinates. Its
+stress space $\mathcal S(B_R)$ is the kernel of $\omega\mapsto\sum_e\omega_e\rho_e$, where
+$\rho_{xy}$ is the load $x\mapsto x-y$, $y\mapsto y-x$; $\operatorname{Row}(B_R)$ is the span of the
+$\rho_e$, and $\operatorname{Eq}(V(R))$ the space of loads on the vertices with zero force and moment.
+With $d=\dim R$ and $\Delta_2(R)=\sum_{\dim C=2}(f_0(C)-3)$, put
+$\gtor(R)=f_1(R)+\Delta_2(R)-d\,f_0(R)+\binom{d+1}2$ and $\tau(R)=\gtor(R)-5$.
+\end{definition}
+
+\begin{theorem}[Rigidity of the triangulated $2$-skeleton]\label{thm:cnt-rigidity}
+\lean{KalaiD5.whiteley_rigidity, KalaiD5.dehn_alexandrov}
+\leanok
+\uses{def:cnt-skeleton}
+If $\dim R=d\ge3$, then for every apex choice $\operatorname{Row}(B_R)=\operatorname{Eq}(V(R))$:
+$B_R$ is infinitesimally rigid in $\aff R$ \cite[Theorem 2.3]{SWZ}. If $d=3$, then $\mathcal S(B_R)=0$.
+\end{theorem}
+\begin{proof}\leanok
+Induction on $d$; the case $d=3$ is the Dehn--Alexandrov theorem, by induction on the number of
+vertices. In the step, a velocity annihilating all rows is a trivial motion on each vertex star (which
+spans $\aff R$) and, by induction, on each facet modulo its normal line; three facets through an edge
+with independent normals force the motions at its ends to agree, and the graph of $R$ is connected.
+\end{proof}
+
+\begin{theorem}[Stress dimension]\label{thm:stress-dimension}
+\lean{KalaiD5.PolytopeSet.finrank_stressSpace_twoSkeleton, KalaiD5.PolytopeSet.toricG2_le_finrank_stressSpace, KalaiD5.PolytopeSet.toricG2_nonneg}
+\leanok
+\uses{thm:cnt-rigidity}
+Always $\gtor(R)\le\dim\mathcal S(B_R)$; if $\dim R\ge3$, then $\dim\mathcal S(B_R)=\gtor(R)\ge0$.
+\end{theorem}
+\begin{proof}\leanok
+Each diagonal lies in one $2$-face, so $|B_R|=f_1+\Delta_2=\dim\mathcal S+\dim\operatorname{Row}$. Also
+$\operatorname{Row}\le\operatorname{Eq}$ and $\dim\operatorname{Eq}(V(R))=d f_0-\binom{d+1}2$, with equality
+of spaces for $d\ge3$ by Theorem~\ref{thm:cnt-rigidity}.
+\end{proof}
+
+\begin{theorem}[Negative sector]\label{thm:cnt-negative-sector}
+\lean{KalaiD5.ApexChoice.exists_isAntipodal, KalaiD5.IsAntipodal.finrank_negStressSpace, KalaiD5.PolytopeSet.toricG2_eq_two_mul_finrank_negStressSpace, KalaiD5.PolytopeSet.toricTau_eq_two_mul_finrank_negStressSpace}
+\leanok
+\uses{thm:stress-dimension}
+Let $P$ be a polytope centrally symmetric about $0$, $d=\dim P\ge3$. There is an apex choice with
+$\operatorname{apex}(-C)=-\operatorname{apex}(C)$, and for it $\gtor(P)=2\dim\mathcal S^-(B_P)+\binom d2-d$,
+where $\mathcal S^-$ consists of the stresses with $\omega_{-e}=-\omega_e$. If $d=5$, then
+$\tau(P)=2\dim\mathcal S^-(B_P)\in2\Z_{\ge0}$.
+\end{theorem}
+\begin{proof}\leanok
+No bar is its own antipode, as no proper face contains $\pm v$. The equilibrium map on odd weights has
+kernel $\mathcal S^-$ and image $\operatorname{Row}\cap L^{\mathrm{ev}}$, the even loads ($g(-x)=g(x)$),
+so $2\dim\mathcal S^-+2\dim(\operatorname{Row}\cap L^{\mathrm{ev}})=|B_P|$. Rigidity gives
+$\operatorname{Row}=\operatorname{Eq}$, symmetrization gives $2\dim(\operatorname{Eq}\cap L^{\mathrm{ev}})+2d=d f_0$,
+and $|B_P|=f_1+\Delta_2$.
+\end{proof}
+
+\section{The excess gap and the polarity-coupled incidence identity}
+
+\begin{lemma}[Excess gap]\label{lem:excess-gap}
+\lean{KalaiD5.CentralAt.excess_eq_zero_or_six_le, KalaiD5.CentralAt.excess_eq_zero_or_six_le_primal}
+\leanok
+\uses{lem:even-ranks, def:excess}
+For a centrally symmetric five-polytope, $x,y\in\{0\}\cup[6,\infty)$.
+\end{lemma}
+\begin{proof}\leanok
+$x=\sum_v(\deg v-5)$ with nonnegative, antipodally paired terms. If $0<x<6$, the nonsimple vertices
+are one pair $\pm v$ of excess $1$ or $2$, or two pairs $\pm v,\pm w$ of excess $1$. In the first case
+the vertex figure at $v$ is a simple four-polytope with $6$ or $7$ vertices, but such polytopes have
+$5$ or at least $8$. In the second, the six-vertex figure has exactly two nonsimple vertices, labelled
+by $w,-w$, and adjacent; the edge lifts to a $2$-face through $\pm w$, impossible. Likewise for $Q$.
+\end{proof}
+
+\begin{theorem}[Polarity-coupled incidence identity]\label{thm:coupling}
+\lean{KalaiD5.PolytopeSet.finsum_polygonDefect_add_toricG2_add_toricG2_polar, KalaiD5.CentralAt.two_mul_natCard_flag_vertex_facet_eq, KalaiD5.CentralAt.even_natCard_flag_vertex_facet, KalaiD5.CentralAt.coupling_sum_emod_four, KalaiD5.CentralAt.two_le_coupling_sum}
+\leanok
+\uses{lem:cnt-flags, def:cnt-skeleton, thm:cnt-negative-sector}
+A five-polytope with core point $0$ satisfies $V+\gtor(P)+\gtor(Q)=2f_{04}-8N+36$. For a centrally
+symmetric five-polytope put $T=V+\tau(P)+\tau(Q)$; then $f_{04}=4N-13+T/2$, with
+$V,\tau(P),\tau(Q)\in2\Z_{\ge0}$, $f_{04}$ even, $T\equiv2\pmod4$ and $T\ge2$.
+\end{theorem}
+\begin{proof}\leanok
+Expand $V$ and both $\gtor$, with $\Delta_2(Q)=f_{24}-3f_2$ by polarity, Lemma~\ref{lem:cnt-flags} and
+Euler's relation. $(v,F)\mapsto(-v,-F)$ has no fixed point, so $f_{04}$ is even and $T/2$ is odd.
+\end{proof}
+
+\begin{corollary}[Lower range]\label{cor:N-lower}
+\lean{KalaiD5.CentralAt.thirty_le_natCard_vertices_add_facets, KalaiD5.CentralAt.two_mul_natCard_flag_vertex_facet_le}
+\leanok
+\uses{thm:coupling}
+Every centrally symmetric five-polytope has $N\ge30$.
+\end{corollary}
+\begin{proof}\leanok
+No vertex lies in both $F$ and $-F$, so $8N-24\le2f_{04}\le nm\le N^2/4$. As $n,m\ge10$, this excludes
+$20\le N\le28$, and $N$ is even.
+\end{proof}
+
+Hence a centrally symmetric $P$ with $\sface(P)\le243$ has $30\le N\le42$, and $N\le40$ if
+$\sface(P)\le239$.

@@ -1,0 +1,249 @@
+\chapter{Recognized configurations and the residual regime}
+\label{chap:recognition}
+
+This chapter recognizes the configurations in which the bound and its equality case can be read off
+directly: factorizations, segment factors, few vertices, simple polytopes, large facets and full
+joins. Each recognition has a \emph{bound form} ($243\le\sface(X)$) and a \emph{Hanner form}
+($\sface(X)=243$ forces $X$ Hanner). As $P^\circ$ is again a centred full-dimensional polytope with
+$\sface(P^\circ)=\sface(P)$ (Lemma~\ref{lem:polar-count}), Hanner exactly when $P$ is
+(Lemma~\ref{lem:hanner-basic}), each applies to $X=P$ and $X=P^\circ$. What survives is the residual
+regime of Definition~\ref{def:residual}.
+
+\section{Products, free sums and Hanner polytopes}
+
+\begin{lemma}[Internal products and free sums]
+\label{lem:rec-hanner}
+\lean{KalaiD5.faceCount_add_of_isCompl, KalaiD5.faceCount_convexHull_union_of_isCompl}
+\leanok
+\uses{thm:hanner-count, lem:polar-count}
+Let $E=V\oplus W$ and let $A\subseteq V$, $B\subseteq W$. Then $\sface(A+B)=\sface(A)\,\sface(B)$, and
+$\sface(\conv(A\cup B))=\sface(A)\,\sface(B)$ when $A$, $B$ are polytopes having $0$ as a core point
+in $V$ and in $W$ respectively.
+\end{lemma}
+\begin{proof}
+\leanok
+Transport the product and free-sum formulas of Theorem~\ref{thm:hanner-count} along the linear
+isomorphism $V\times W\cong E$, using affine invariance of $\sface$.
+\end{proof}
+
+\section{Dimension at most four}
+
+\begin{lemma}[Cross-polytopes and parallelotopes]
+\label{lem:rec-cross}
+\lean{KalaiD5.CentralAt.hannerIn_of_ncard_extremePoints_eq, KalaiD5.CentralAt.hanner_of_natCard_facets_eq}
+\leanok
+\uses{def:polytope, def:hanner, lem:rec-hanner}
+A nonempty polytope $A$ centred at $0$ with $f_0(A)=2\dim A$ is a Hanner polytope (a
+cross-polytope) spanning $\lin A$. A full-dimensional polytope centred at $0$ in a $d$-dimensional
+space with exactly $2d$ facets is Hanner (a parallelotope).
+\end{lemma}
+\begin{proof}
+\leanok
+The $\dim A$ antipodal representatives form a basis of $\lin A$; the facet case is polar.
+\end{proof}
+
+\begin{theorem}[Bound and recognition in dimension at most four]
+\label{thm:dim-four}
+\lean{KalaiD5.CentralAt.eighty_one_le_faceCount_of_finrank_eq_four, KalaiD5.CentralAt.hanner_of_faceCount_eq_eighty_one_of_finrank_eq_four, KalaiD5.CentralAt.three_pow_finrank_le_faceCount_of_finrank_le_four, KalaiD5.CentralAt.hannerIn_of_faceCount_eq_three_pow_of_finrank_le_four, KalaiD5.CentralAt.le_two_mul_faceCount_of_finrank_eq_four, KalaiD5.CentralAt.eighty_one_lt_faceCount_of_ncard_eq_twelve_of_natCard_facets_eq_twelve}
+\leanok
+\uses{def:polytope, def:hanner, thm:hanner-count, lem:rec-cross, lem:rec-segment}
+Let $A$ be a nonempty polytope centred at $0$ in a real vector space, with $k=\dim A\le4$. Then
+$\sface(A)\ge3^k$, and $\sface(A)=3^k$ implies that $A$ is a Hanner polytope spanning $\lin A$.
+(For $X$ full-dimensional in a four-dimensional space: $\sface(X)\ge81$, and $=81$ only if Hanner.)
+\end{theorem}
+\begin{proof}
+\leanok
+The bound is \cite[Theorem 1.1]{SWZ}; it is proved here with the recognition. In $\lin A$, prove
+``$X$ Hanner or $3^k<\sface(X)$''. The vertex and facet numbers $n$, $m$ are even and $\ge2k$; if one
+equals $2k$, Lemma~\ref{lem:rec-cross} applies. For $k\le3$,
+$\sface$ is $n+1$, $2n+1$ or $2(n+m-2)+3$, all $>3^k$ once $n,m\ge2k+2$. For $k=4$ and $n=10$, a
+segment factor (Lemma~\ref{lem:rec-segment}) reduces to dimension three; otherwise $f_1\ge32$ and
+$\sface=1+2f_1+2m\ge81$, with equality only at $m=8$; $m=10$ is polar. If $n,m\ge12$, rigidity
+($g_2^{\mathrm{tor}}\ge2$) and the charge bound give $2\sface\ge7n+7m-6\ge162$, with equality only at
+$n=m=12$, where $\sface\le81$ would force $f_1=28$ and simple facets; a six-vertex facet is then full
+with nine edges and $\ge12$ ordered strictly antipodal pairs, giving $f_1\ge2\cdot9+12=30$.
+\end{proof}
+
+\section{Segment factors, twelve vertices and simple polytopes}
+
+An injective family $(v_i)$ is a family of \emph{antipodal representatives} of $Q$ if
+$\mathrm{ext}\,Q=\{\pm v_i\}$ and no $v_i$ is some $-v_j$; $J_v$ is the set of $i$ such that some
+functional has $\varphi(v_j)=\delta_{ij}$ for all $j$. Field R3 is the intrinsic form of $J_v=\emptyset$.
+
+\begin{lemma}[Segment split]
+\label{lem:rec-segment}
+\lean{KalaiD5.IsAntipodalReps, KalaiD5.CubeSection.coordSet, KalaiD5.IsAntipodalReps.faceCount_eq_three_mul, KalaiD5.IsAntipodalReps.hanner_of_hanner_preimage_ker, KalaiD5.NoSegmentFactor.coordSet_eq_empty}
+\leanok
+\uses{lem:rec-hanner, def:residual}
+Let $Q$ be a full-dimensional polytope centred at $0$ with antipodal representatives $v$, and let
+$\varphi(v_j)=\delta_{ij}$. Then $R=Q\cap\ker\varphi$ is a full-dimensional polytope centred at $0$ in
+$\ker\varphi$, $Q=\conv(R\cup[-v_i,v_i])$, and $\sface(Q)=3\,\sface(R)$. If $R$ is Hanner, so is $Q$.
+If $Q$ has no segment factor, then $J_v=\emptyset$.
+\end{lemma}
+\begin{proof}
+\leanok
+$\ker\varphi=\lin\{v_j:j\ne i\}$, so $Q$ is the free sum of $R$ and a segment in complementary
+subspaces; use Lemma~\ref{lem:rec-hanner}, $\sface([-1,1])=3$, and the free-sum clause of the Hanner
+construction.
+\end{proof}
+
+\begin{theorem}[Twelve vertices or twelve facets]
+\label{thm:rec-twelve}
+\lean{KalaiD5.IsAntipodalReps.two_hundred_fifty_one_le_faceCount, KalaiD5.CentralAt.two_hundred_forty_three_le_faceCount_of_ncard_eq_twelve, KalaiD5.CentralAt.hanner_of_faceCount_eq_two_hundred_forty_three_of_ncard_eq_twelve, KalaiD5.CentralAt.two_hundred_forty_three_le_faceCount_of_natCard_facets_eq_twelve, KalaiD5.CentralAt.hanner_of_faceCount_eq_two_hundred_forty_three_of_natCard_facets_eq_twelve}
+\leanok
+\uses{lem:rec-segment, thm:dim-four, lem:polar-count, cor:N-lower}
+Let $Q$ be a full-dimensional polytope in a five-dimensional space with representatives
+$v_1,\dots,v_6$ and $J_v=\emptyset$; then $f_2(Q)\ge96$ and $\sface(Q)\ge251$. Consequently, a
+full-dimensional polytope $X$ centred at $0$ in a five-dimensional space with twelve vertices, or
+with twelve facets, has $\sface(X)\ge243$, and $\sface(X)=243$ implies that $X$ is Hanner.
+\end{theorem}
+\begin{proof}
+\leanok
+After reorientation the dependence of $v_1,\dots,v_6$ has weights $0<c_i<\tfrac12$ summing to $1$,
+and every signed triple $(A,B)$, $|A|+|B|=3$, $c(A),c(B)<\tfrac12$, spans a $2$-face. Heavy pairs
+form a star or a triangle, which yields at least $96$ such triples; then $\sface=2(f_0+f_2+f_4)-1$
+and $f_0+f_4\ge30$ (Corollary~\ref{cor:N-lower}). If $J_v\ne\emptyset$, $\sface(X)=3\,\sface(R)$ with
+$R$ a centred four-polytope, so Theorem~\ref{thm:dim-four} and Lemma~\ref{lem:rec-segment} give
+both forms. Twelve facets: apply this to the representatives of $X^\circ$.
+\end{proof}
+
+\begin{theorem}[Simplicial and simple five-polytopes]
+\label{thm:rec-stanley}
+\lean{KalaiD5.CentralAt.two_hundred_forty_three_le_faceCount_of_isSimplicial, KalaiD5.CentralAt.hanner_of_faceCount_eq_two_hundred_forty_three_of_isSimplicial, KalaiD5.CentralAt.two_hundred_forty_three_le_faceCount_of_two_mul_edges_eq, KalaiD5.CentralAt.hanner_of_faceCount_eq_two_hundred_forty_three_of_two_mul_edges_eq}
+\leanok
+\uses{def:polytope, def:fv, def:excess, lem:rec-cross, lem:polar-count}
+Let $P$ be a full-dimensional polytope centred at $0$ in a five-dimensional space. If $P$ is
+simplicial, then $\sface(P)\ge243$, and equality forces ten vertices and $P$ Hanner. If $2f_1=5f_0$
+(that is, $x=0$), then $\sface(P)\ge243$, and equality forces $P$ Hanner (a parallelotope).
+\end{theorem}
+\begin{proof}
+\leanok
+For simplicial $P$, $\sface=12g+30f_0-117$ with $g=g_2^{\mathrm{tor}}(P)\ge\binom52-5=5$ and
+$f_0\ge10$; equality gives $f_0=10$ and Lemma~\ref{lem:rec-cross}. This is the $g_2$ case of
+Stanley's theorem \cite{Stanley}. If $2f_1=5f_0$ the polar is simplicial; apply the first part to
+$P^\circ$, whose vertices are the facets of $P$.
+\end{proof}
+
+\section{Large facets, full joins and factors}
+
+Recall that a full facet contains one vertex of each antipodal pair (Definition~\ref{def:full-facet}).
+
+\begin{proposition}[Central sections and facets with at least $81$ faces]
+\label{prop:rec-facet-81}
+\lean{KalaiD5.CentralAt.exists_section_facet_bound, KalaiD5.CentralAt.eighty_one_add_le_faceCount_of_isFaceOf, KalaiD5.CentralAt.two_mul_ncard_extremePoints_le_of_isFaceOf, KalaiD5.CentralAt.faceCount_of_isFullFacet, KalaiD5.CentralAt.isFullFacet_and_faceCount_eq_of_faceCount_le, KalaiD5.CentralAt.hanner_of_eighty_one_le_faceCount_facet, KalaiD5.CentralAt.faceCount_facet_le_seventy_nine}
+\leanok
+\uses{def:polytope, def:face, thm:dim-four, lem:rec-hanner}
+Let $P$ be full-dimensional, centred at $0$, in a five-dimensional space.
+\begin{enumerate}
+\item For a nonempty proper face $F$: $2f_0(F)\le f_0(P)$ and
+$\sface(P)\ge81+2\sface(F)+2f_0(P)-4f_0(F)$ (in $\Z$).
+\item For a full facet $F$: $\sface(P)=2\sface(F)+\sface(F-F)$.
+\item If $\sface(P)\le243$, a facet $F$ with $\sface(F)\ge81$ is full with $\sface(F)=81$, and $P$ is
+Hanner. Hence if $P$ is not Hanner, every facet has at most $79$ nonempty faces.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+\leanok
+(1) Take $g$ positive on $F$, near a supporting functional, vanishing at no vertex. Faces crossing
+$\ker g$ correspond to faces of $P\cap\ker g$, and $-1$ swaps positive and negative faces, so
+$\sface(P)=2c_++\sface(P\cap\ker g)$. The $f_0(P)/2$ positive vertices span a connected graph;
+contracting $F$ gives $2k$ further positive faces, $k=f_0(P)/2-f_0(F)$. The section is a centred
+four-polytope (Theorem~\ref{thm:dim-four}). (3) By (1), $2f_0(F)=f_0(P)$ and $\sface(F)=81$, so $F$ is
+full and $\sface(F-F)\le81$ by (2). The centred four-polytope $F-F$ is Hanner, so $F=c+R$ with
+$R=\tfrac12(F-F)$ Hanner, and $P=R+[-c,c]$ is Hanner. As $\sface$ of a four-polytope is odd,
+$\sface(F)<81$ gives $\sface(F)\le79$.
+\end{proof}
+
+\begin{lemma}[Factors and full joins]
+\label{lem:rec-factor}
+\lean{KalaiD5.CentralAt.factor_of_isCompl, KalaiD5.CentralAt.hanner_of_factor_of_isCompl, KalaiD5.CentralAt.two_hundred_forty_three_le_faceCount_of_isFullFacet_join, KalaiD5.CentralAt.hanner_of_isFullFacet_join}
+\leanok
+\uses{lem:rec-hanner, thm:dim-four}
+Let $P$ be full-dimensional, centred at $0$, in a five-dimensional space $E$.
+\begin{enumerate}
+\item If $E=V\oplus W$ with $V,W\ne0$ and $P=A+B$ or $P=\conv(A\cup B)$ for polytopes $A\subseteq V$,
+$B\subseteq W$, then $A$, $B$ are centred at $0$ with core point $0$ in $V$, $W$,
+$\sface(P)=\sface(A)\sface(B)$ and $\sface(P)\ge243$. If $\sface(P)=243$, then $A$, $B$ are Hanner
+spanning $V$, $W$, and $P$ is Hanner.
+\item If a full facet is $F=\conv(F_1\cup F_2)$ for polytopes $F_i$ with $\dim F_1+\dim F_2=3$ (with
+$\dim\emptyset=0$, so the join is nontrivial), then $\sface(P)\ge243$, and $\sface(P)=243$ forces $P$
+Hanner.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\leanok
+(1) Projecting onto $V$ along $W$ maps $P$ onto $A$, transferring symmetry and the core point; then
+$\sface(P)\ge3^{\dim V}3^{\dim W}=243$ (Theorem~\ref{thm:dim-four}), with Hanner factors at equality.
+(2) The facet hyperplane avoids $0$, so $\dim\lin F_i=\dim F_i+1$; the spans are complementary, and
+fullness gives $P=\conv(P_1\cup P_2)$, $P_i=\conv(F_i\cup-F_i)\subseteq\lin F_i$; apply (1).
+\end{proof}
+
+\begin{proposition}[Full products of simplices]
+\label{prop:rec-full-products}
+\lean{KalaiD5.CentralAt.le_faceCount_of_isFullFacet_of_combEquiv_simplexModel_prod, KalaiD5.CentralAt.hanner_of_isFullFacet_combEquiv_three_one, KalaiD5.ResidualSide.not_combEquiv_three_one, KalaiD5.CentralAt.not_combEquiv_two_two_of_faceCount_le}
+\leanok
+\uses{prop:rec-facet-81, lem:residual-not-hanner}
+Let $Q$ be full-dimensional and centred at $0$ with a full facet $F$ combinatorially equivalent to
+$\Delta_p\times\Delta_q$, $p,q\ge1$. Then $\sface(Q)\ge3^{p+q+1}+6U_pU_q$ with
+$U_j=3^j-2^{j+1}+1$: this is $243$ for $\Delta_3\times\Delta_1$ and $267$ for $\Delta_2\times\Delta_2$.
+For $\Delta_3\times\Delta_1$, $\sface(Q)=243$ forces $Q$ Hanner. Hence if $\sface(X)\le243$, no full
+facet of $X$ has type $\Delta_2\times\Delta_2$, nor type $\Delta_3\times\Delta_1$ if $X$ is a residual
+side in dimension five. (These exclusions serve the endpoint chapters.)
+\end{proposition}
+\begin{proof}
+\leanok
+Use Proposition~\ref{prop:rec-facet-81}(2) and $\sface(F-F)\ge(U_{p+1}+1)(U_{q+1}+1)$: the facet
+normals satisfy one dependence, of opposite signs on the two groups, and pairs of disjoint nonempty
+index subsets give distinct faces of $F-F$. At equality $F$ splits off a segment and $Q$ is Hanner.
+\end{proof}
+
+\section{The residual regime}
+
+\begin{lemma}[A residual side is not Hanner]
+\label{lem:residual-not-hanner}
+\lean{KalaiD5.ResidualSide.not_hanner}
+\leanok
+\uses{def:residual, lem:hanner-basic}
+If $\dim E=5$ and $X\subseteq E$ satisfies the residual facts, then $X$ is not Hanner.
+\end{lemma}
+\begin{proof}
+\leanok
+By Lemma~\ref{lem:hanner-basic} a Hanner $X$ is a product or free sum in complementary nonzero
+subspaces, which R6 excludes.
+\end{proof}
+
+\begin{theorem}[Strict branch]
+\label{thm:residual-strict}
+\lean{KalaiD5.CentralAt.residualSide_of_faceCount_le, KalaiD5.CentralAt.residual_of_strict}
+\leanok
+\uses{def:residual, lem:rec-cross, thm:hanner-count, thm:rec-twelve, thm:rec-stanley, lem:rec-segment, thm:dim-four, lem:rec-factor, prop:rec-facet-81, lem:polar-count}
+Let $X$ be a full-dimensional polytope centred at $0$ in a five-dimensional space with
+$\sface(X)\le239$. Then $X$ satisfies R1--R6, and every such $P$ is residual ($P$ and $P^\circ$
+satisfy them).
+\end{theorem}
+\begin{proof}
+\leanok
+Each failing field contradicts $\sface(X)\le239$. R1: $f_0$ is even and $\ge10$; ten vertices give a
+cross-polytope with $243$ faces, twelve give Theorem~\ref{thm:rec-twelve}. R2:
+Theorem~\ref{thm:rec-stanley}. R3: a segment factor gives $\sface(X)=3\sface(R)\ge3\cdot81$
+(Lemma~\ref{lem:rec-segment}, Theorem~\ref{thm:dim-four}). R4 and R6: Lemma~\ref{lem:rec-factor}.
+R5: a facet with $\sface(F)\ge80$ gives $\sface(X)\ge81+160+2f_0(X)-4f_0(F)\ge241$
+(Proposition~\ref{prop:rec-facet-81}). For $P^\circ$ use $\sface(P^\circ)=\sface(P)$.
+\end{proof}
+
+\begin{theorem}[Equality branch]
+\label{thm:residual-eq}
+\lean{KalaiD5.CentralAt.residualSide_of_eq, KalaiD5.CentralAt.residual_of_eq}
+\leanok
+\uses{def:residual, lem:rec-cross, thm:rec-twelve, thm:rec-stanley, lem:rec-segment, thm:dim-four, lem:rec-factor, prop:rec-facet-81, lem:hanner-basic, lem:polar-count}
+Let $X$ be a full-dimensional polytope centred at $0$ in a five-dimensional space with
+$\sface(X)=243$ that is not Hanner. Then $X$ satisfies R1--R6, and every such $P$ is residual.
+\end{theorem}
+\begin{proof}
+\leanok
+Each failing field makes $X$ Hanner, by the Hanner form of the same recognition: ten vertices
+(Lemma~\ref{lem:rec-cross}), twelve vertices (Theorem~\ref{thm:rec-twelve}), $x=0$
+(Theorem~\ref{thm:rec-stanley}), a segment factor ($\sface(R)=81$, so $R$ and $X$ are Hanner), full
+joins and factors (Lemma~\ref{lem:rec-factor}), large facets (Proposition~\ref{prop:rec-facet-81}).
+For $P^\circ$: $\sface(P^\circ)=243$, and $P^\circ$ is not Hanner by Lemma~\ref{lem:hanner-basic}.
+\end{proof}

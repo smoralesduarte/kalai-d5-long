@@ -1,0 +1,176 @@
+\chapter{Square moments, flag budgets and source geometry}\label{chap:local-prices}
+
+This chapter collects the second half of the local machinery: numerical \emph{prices} that a facet, or a configuration of facets, must pay in the global budgets. For a four-polytope $F$ we use its local signature $(v,u,z,e,g)=(f_0-5,\ f_1-2f_0,\ \Delta_2(F^\circ),\ f_3-5,\ g_2^{\mathrm{tor}}(F))$: vertex surplus, charge, flag defect, facet surplus and toric stress, where $\Delta_2(F)=\sum_C(f_0(C)-3)$ over the two-faces $C$; recall $u,g\ge0$, $u_{F^\circ}=u+v-e$ and $g=\Delta_2(F)+u-2v=v-3e+z+u$. A \emph{shore} is one of $P$, $Q=P^\circ$, viewed as a centred centrally symmetric five-polytope with its own vertex count; a \emph{node} of a shore $X$ is an antipodal pair $\{F,-F\}$ of facets, and $\sum_{X/\pm}$ sums a negation-invariant facet quantity over nodes. A facet $F$ is \emph{full} if every vertex of $X$ lies in $F$ or $-F$. $V$ is the polygon defect of Theorem~\ref{thm:global-slack}. Low-charge facet types are $\mathrm S$ (simplex), $\mathrm E=\operatorname{pyr}^2(\Delta_1\times\Delta_1)$ with signature $(1,1,1,1,0)$, $\mathrm L=(2,1,0,1,0)$, $\mathrm A=\Delta_3\times\Delta_1=(3,0,0,1,0)$ and $\mathrm D=\Delta_2\times\Delta_2$. Every count is an integer; no natural-number subtraction occurs.
+
+\section{Square weights and ridge moments}
+
+\begin{definition}[Square counts]\label{def:prc-square}
+\lean{KalaiD5.Face.IsQQSquare, KalaiD5.squareCount, KalaiD5.qqSquareCount, KalaiD5.polygonExcess, KalaiD5.squareWeight, KalaiD5.squareRemainder, KalaiD5.squareCost}\leanok\uses{def:face}
+Let $F$ be a four-polytope. A \emph{square} is a two-face with four vertices; it is \emph{QQ} if every facet of $F$ through it is a square pyramid. Let $s$ and $b$ count squares and QQ squares, $t=s-b$, and $\lambda=\sum_{f_0(C)\ge5}(f_0(C)-3)$. The \emph{square weight}, \emph{square remainder} and \emph{square cost} are
+\[\omega=s-3b,\qquad \rho=2\lambda+3t,\qquad \kappa=3-5v+4u+2g+\omega .\]
+\end{definition}
+
+\begin{theorem}[Square-weight remainder]\label{thm:prc-square-remainder}
+\lean{KalaiD5.PolytopeSet.squareWeight_eq, KalaiD5.PolytopeSet.squareCost_eq_of_finrank_eq_four, KalaiD5.PolytopeSet.squareRemainder_ne, KalaiD5.PolytopeSet.squareRemainder_eq_zero_iff, KalaiD5.PolytopeSet.squareRemainder_eq_three_iff, KalaiD5.CombEquiv.squareCost_typeA}\leanok\uses{def:prc-square}
+For a four-polytope, $\omega=-2\Delta_2+2\lambda+3t$ and $\kappa=3+6u-9v+\rho$. Moreover $\rho\ge0$ and $\rho\notin\{1,2,5\}$; $\rho=0$ iff all two-faces are triangles or squares and every square is QQ, and $\rho=3$ iff the same holds except for exactly one non-QQ square. The cost $\kappa$ has no such gap: for type $\mathrm A$, $\kappa=-6$.
+\end{theorem}
+\begin{proof}\leanok
+$\Delta_2=s+\lambda$, and $g=\Delta_2+u-2v$; $\lambda$ is $0$ or $\ge2$ and $t\ge0$. For $\mathrm A$, $s=6$ and $b=\lambda=0$.
+\end{proof}
+The gap concerns $\rho$, not $\kappa$; every later use passes from $\rho$ to $\kappa$ through the identity $\kappa=3+6u-9v+\rho$.
+
+\begin{lemma}[Ridge moments and small facets]\label{lem:prc-moments}
+\lean{KalaiD5.PolytopeSet.finsum_natCard_rank_three_sub_ncard_ridges, KalaiD5.PolytopeSet.natCard_bipyramids_add_one_le_finsum_of_squareCount_sub_eq_one, KalaiD5.PolytopeSet.vertexSurplus_add_one_le_charge_of_le_nine, KalaiD5.PolytopeSet.seventeen_le_natCard_edges_of_shared_base, KalaiD5.PolytopeSet.twenty_le_natCard_edges_of_shared_base}\leanok\uses{def:prc-square}
+Let $F$ be a four-polytope with facets $K$ and $\eta$ triangular-bipyramid facets. (a) $\Delta(F):=\sum_K(f_2(K)-f_0(K))=2u-v-e-g$, and $z\le3u$. (b) If all two-faces have at most four vertices and $t=1$, then $\Delta(F)\ge\eta+1$. (c) If $7\le f_0\le9$ and every facet has at most five vertices, then $u\ge v+1$, i.e.\ $f_1\ge3f_0-4$. (d) If two square-pyramid facets share their base and $f_0\le8$, then $f_1\ge17$ at seven and $f_1\ge20$ at eight vertices.
+\end{lemma}
+\begin{proof}\leanok
+(a) is Euler's relation summed over facets and ridges, each ridge moment $2f_1-3f_0\ge0$. (b) Square pyramids and tetrahedra contribute $0$, bipyramids $1$; some facet through the non-QQ square is neither, has the square as its only nontriangular face and $r\ge6$ vertices, and contributes $r-5\ge1$. (c) The moments give $\#\mathrm T+2\#\mathrm{Z}=5+4u-5v-3g$ (tetrahedra, bipyramids); $u\le v$ forces this to be $1,2,3$, and a vertex-figure parity argument forces three tetrahedra spanning $K_6$ and $f_1\ge19$, a contradiction. (d) A facet with six or more vertices cannot meet the shared square, which already has two facet mates; this forces eight vertices and at least twenty edges. Otherwise all facets have at most five vertices and (c) applies.
+\end{proof}
+
+\begin{theorem}[A forbidden face vector]\label{thm:prc-forbidden-nine}
+\lean{KalaiD5.PolytopeSet.not_fvector_nine}\leanok
+No four-polytope has $(f_0,f_1,f_3)=(9,21,9)$.
+\end{theorem}
+\begin{proof}\leanok
+Such an $F$ has a simple vertex $w$ all of whose facets are simplices, so $F$ is a stacking over $\operatorname{conv}(V(F)\setminus w)$, which has eight vertices and $17$ edges, hence charge one and $v=3$, against the classification of charge-one polytopes.
+\end{proof}
+This, with the eight-facet packing gaps and the charge-four gap ($u=4\Rightarrow g\le1$ at eight vertices), feeds the stress prices of Section~\ref{sec:prc-flags}. The \emph{cube interval} theorem below describes the polar of an intersection of ridges of a full facet.
+
+\begin{theorem}[Disjoint ridge complements]\label{thm:prc-cube-interval}
+\lean{KalaiD5.CentralAt.linearIndependent_sub, KalaiD5.CentralAt.polarFace_eq_image_Icc}\leanok\uses{def:polar}
+Let $Q$ be a full-dimensional polytope centred at $0$ in a $d$-dimensional space, $F$ a full facet with dual vertex $\varphi$ of $Q^\circ$, and $R_1,\dots,R_k$ ($k\ge1$) ridges of $F$ with polar edges $[\varphi,\psi_j]$, whose omitted vertex sets $V(F)\setminus V(R_j)$ are pairwise disjoint. If $E_0=\bigcap_jR_j$ has dimension $d-1-k$, then the $\psi_j-\varphi$ are linearly independent and the polar face of $E_0$ is the parallelotope $\{\varphi+\sum_jt_j(\psi_j-\varphi): t\in[0,1]^k\}$.
+\end{theorem}
+\begin{proof}\leanok
+Orient representatives into $F$, so $\varphi$ evaluates to $\mathbf 1$ in the cube section. The direction of $R_j^\circ$ is negative exactly on $V(F)\setminus V(R_j)$, so disjoint supports give independence, and the cube imposes one interval $t_j\in[0,1]$ per coordinate.
+\end{proof}
+Consequences: a full facet of this kind forces $f_{d-1}(Q)\ge2(2^k+d-1-k)$ with equality only for a crosspolytope--cube product; a sixteen-vertex shore with a full pyramidal facet has at least twenty facets; and with at most eighteen facets a full facet of a sixteen-vertex shore has at most two six-vertex ridges.
+
+\section{Full-facet exclusions and edge floors}
+A full facet $F$ of a centred $Q$ forces $f_1(Q)=2f_1(F)+a(F)$, where $a(F)$ counts ordered strictly antipodal vertex pairs of $F$. Lower bounds on $a(F)$, obtained from cover moments of the polar facets and the missing-facet bound, give edge floors.
+
+\begin{proposition}[Edge floors]\label{prop:prc-edge-floors}
+\lean{KalaiD5.CentralAt.sixty_four_le_natCard_edges_of_isFullFacet_P1, KalaiD5.CentralAt.sixty_four_le_natCard_edges_of_isFullFacet_P0, KalaiD5.CentralAt.seventy_le_natCard_edges_of_isFullFacet_H0, KalaiD5.CentralAt.sixty_four_le_natCard_edges_of_isFullFacet_nine, KalaiD5.CentralAt.sixty_six_le_natCard_edges_of_isFullFacet_zeroSquare}\leanok
+Let $F$ be a full facet of a full-dimensional centrally symmetric five-polytope $Q$ centred at $0$. Then $f_1(Q)\ge64$ if $(v,u,z,e)(F)=(3,2,2,2)$ (type $\mathrm P_1$), or $(3,2,1,2)$ and $F$ is not a pyramid ($\mathrm P_0$), or $F$ is a nonpyramidal polytope with $(f_0,f_1,f_3)=(9,20,7)$; $f_1(Q)\ge70$ if $(v,u,z,e)=(3,3,0,2)$ ($\mathrm H_0$); and $f_1(Q)\ge66$ if $(f_0,f_1,f_3)=(8,20,8)$ and every facet of $F$ has at most five vertices.
+\end{proposition}
+\begin{proof}\leanok
+In each case the polar $F^\circ$ has seven or eight vertices and an explicit facet census (square pyramids sharing bases, bipyramids, tetrahedra); counting pairs of facets of $F^\circ$ covering its vertices gives $a(F)\ge28,28,32,24,26$ respectively.
+\end{proof}
+
+\begin{definition}[Reduced shore]\label{def:prc-reduced}\lean{KalaiD5.IsReducedShore}\leanok
+A shore is \emph{reduced} if no facet is of type $\mathrm D$, or has signature $\mathrm E_2=(4,1,1,2,0)$, $\mathrm H_6=(4,2,6,4,0)$ or prism core $(4,2,3,3,0)$.
+\end{definition}
+
+\begin{corollary}[Reduced eighteen-vertex shores]\label{cor:prc-reduced}
+\lean{KalaiD5.CentralAt.isReducedShore_of_faceCount_le, KalaiD5.CentralAt.isReducedShore_of_excess_lt}\leanok\uses{def:prc-reduced, def:excess}
+A full-dimensional centrally symmetric five-polytope centred at $0$ with eighteen vertices is reduced if $\sface(X)\le239$ or if its excess is less than $42$.
+\end{corollary}
+\begin{proof}\leanok
+The four excluded types are full on nine vertex pairs and force at least $72,66,68,68$ edges (product recognition and the stacked-prism floors), i.e.\ excess $\ge42$ and $\sface(X)\ge243$.
+\end{proof}
+
+\section{The flag ledger and charged-facet prices}\label{sec:prc-flags}
+
+\begin{definition}[Flag ledger]\label{def:prc-ledger}
+\lean{KalaiD5.pairLift, KalaiD5.chargeSum, KalaiD5.incidenceSurplus}\leanok\uses{def:fv, def:excess}
+For a shore $X$ write $U_X,B_X,S_X,Z_X,G_X$ for $\sum_{X/\pm}$ of $u,v,e,z,g$; $t_X,\sigma_X,A_X$ for the numbers of nodes, simplex nodes and $\mathrm A$-nodes (\emph{sources}). The incidence surplus is $k=(f_{04}(P)-4N+8)/2$.
+\end{definition}
+
+\begin{lemma}[Ledger identities]\label{lem:prc-ledger}
+\lean{KalaiD5.CentralAt.two_mul_finsum_pairLift_vertexSurplus, KalaiD5.CentralAt.two_mul_finsum_pairLift_facetSurplus, KalaiD5.CentralAt.finsum_pairLift_flagDefect, KalaiD5.CentralAt.finsum_pairLift_toricG2, KalaiD5.CentralAt.sublevel_ledger}\leanok\uses{def:prc-ledger, thm:global-slack}
+For $P$ centred at $0$ with polar $Q$: $2B_P=f_{04}-5m$, $2S_P=y$, $Z_P=2U_Q-U_P$, $G_P=B_P-3S_P+2U_Q$, symmetrically for $Q$; and $k\ge0$, $\tau(P)+\tau(Q)+V=4k+10$ (with $\tau$ the toric quantity of the global stress count) and $2U_P+2U_Q+V+6q=378-9N$.
+\end{lemma}
+\begin{proof}\leanok
+Euler's relation on facets, vertex figures and intervals $[v,F]$, summed and halved by central symmetry; the last identity is the global slack with $E=240-5N-4q$.
+\end{proof}
+
+\begin{theorem}[Local stress and excess prices]\label{thm:prc-stress-prices}
+\lean{KalaiD5.PolytopeSet.charge_stress_price_of_nine, KalaiD5.PolytopeSet.vertexSurplus_eq_four_and_charge_eq_zero_iff, KalaiD5.PolytopeSet.upgrade_price}\leanok\uses{thm:prc-forbidden-nine, lem:prc-moments}
+Let $F$ be a four-polytope with $f_0\le9$ and $\delta=[v=4,u=0]$ (exactly $\mathrm D$). Then $u\ge2g-2[g\ge3]-2\delta$ and $4g\le3u+4\delta$; if $u>0$ then $g\le u-1$. If $u\ge2$, then $3e+v\le5u+6h+3\eta$, with $h,\eta$ the indicators of $\mathrm H_6$ and the prism core.
+\end{theorem}
+\begin{proof}\leanok
+Positive stress at $u\le1$ forces $\mathrm D$; $g=2$ forces $u\ge4$ via the packing gaps and Theorem~\ref{thm:prc-forbidden-nine}; $g\ge3$ uses $2g\le u+v(v-3)/2$. For the excess price, failure forces polar charge $2$ or $3$, leaving only $\mathrm H_6$ and the prism core.
+\end{proof}
+
+\begin{theorem}[Charged-facet prices]\label{thm:prc-charged}
+\lean{KalaiD5.CentralAt.three_le_charge_of_isFullFacet, KalaiD5.CentralAt.charged_facet_prices, KalaiD5.CentralAt.global_price, KalaiD5.CentralAt.incidence_stress_price, KalaiD5.CentralAt.facet_count_price}\leanok\uses{thm:prc-stress-prices, prop:prc-edge-floors, def:prc-reduced}
+Let $X$ be a reduced eighteen-vertex shore with $f_1(X)\le62$ and no pyramidal full facet. Full facets have $u\ge3$, and every facet with $u>0$ satisfies $v\le\min(u+1,e+1)$, $g\le u-1$, $e+v\le2u+1$. Summing over nodes,
+\[S_X+B_X-2U_X-t_X+\sigma_X\le3A_X,\quad B_X+G_X-2U_X\le3A_X,\quad B_X-S_X-t_X+\sigma_X\le A_X.\]
+\end{theorem}
+\begin{proof}\leanok
+Charge two at $v=4$ is excluded by the nine-vertex floor of Proposition~\ref{prop:prc-edge-floors}; the excess price and rounding give $e+v\le2u+1$. Sources contribute $(e,v,g,u)=(1,3,0,0)$, simplices zero; each charged node contributes a nonnegative slack.
+\end{proof}
+Reducedness also follows from $f_1\le62$ by Corollary~\ref{cor:prc-reduced}; the formal statement assumes it, together with the absence of pyramidal full facets. Deficit equalities refine this: $v=u+1$ forces $e=u$, $g\le1$.
+
+\section{Sources and square payments}
+On a shore with nine vertex pairs a source omits one pair $\pm w$; across each of its four prism ridges it has a \emph{target} facet, which adds antipodes of a \emph{signed support} and possibly $\pm w$. Let $n_\pm$ count prism ridges whose target contains $\pm w$. Two nodes are \emph{prism-adjacent} if representatives meet in a six-vertex ridge; a facet \emph{selects a $K_4$} if each of its squares lies in exactly three facets.
+
+\begin{definition}[Source squares]\label{def:prc-source}
+\lean{KalaiD5.IsSourcePair, KalaiD5.IsPrismAdjacent, KalaiD5.SelectsK4, KalaiD5.sourceSignCount, KalaiD5.typeENodes, KalaiD5.selectedQP, KalaiD5.qpTargets, KalaiD5.sourceSquareDefect}\leanok
+For a set $\mathcal A$ of source nodes, $D$ counts the selected QP ridges (antipodal pairs of ridges through a source square lying in exactly three facets, not inside the source), $K$ the target nodes carrying them, $a_0,b_0$ the private and shared source-square orbits, $V_{\mathcal S}=2\sum_{q_\sigma\ge4}(q_\sigma-3)$ over source-square orbits lying in $q_\sigma$ facets, and $n_E$ the number of $\mathrm E$-nodes.
+\end{definition}
+
+\begin{theorem}[Source ledger]\label{thm:prc-source-ledger}
+\lean{KalaiD5.CentralAt.two_mul_six_sub_le_polygonDefect, KalaiD5.CentralAt.selectsK4_of_polygonDefect_lt_six, KalaiD5.CentralAt.source_ledger, KalaiD5.CentralAt.source_incidence_budget, KalaiD5.CentralAt.source_excess_price}\leanok\uses{def:prc-source, lem:prc-ledger}
+Let $X$ be centred, full-dimensional, five-dimensional, with eighteen vertices. Each source gives $V\ge2(6-\binom{n_+}2-\binom{n_-}2)$, so $V<6$ forces it to select a $K_4$. For $|\mathcal A|=A$: $12A\le2D+\min(4,A)V_{\mathcal S}$, $V_{\mathcal S}\le V$, $D\le a_0$, $2(a_0+b_0-D)\le V_{\mathcal S}$, and $12A+2n_E\le4V+4U_X-2U_{X^\circ}$. If $X=P$ is reduced, with all sources,
+\[6S_P-5U_P-2U_Q+G_P+n_E\le6A\le3(E-N+12)-2U_P-5U_Q-n_E.\]
+\end{theorem}
+\begin{proof}\leanok
+A source square has triangular link iff its two labels share a nonzero sign; every nontriangular orbit pays at least $2$ in $V$. Selected QP ridges are bounded by $2U_X-U_{X^\circ}-n_E$ through the charge of their carriers. The excess price sums the reduced palette bound $3e+v-5u\le0$ (which is $6$ at $\mathrm A$ and $-1$ at $\mathrm E$) and rewrites it with the ledger.
+\end{proof}
+
+\begin{theorem}[Source capacity]\label{thm:prc-source-capacity}
+\lean{KalaiD5.CentralAt.sixteen_le_polygonDefect_of_isPrismAdjacent, KalaiD5.CentralAt.twelve_le_polygonDefect_of_not_isPrismAdjacent, KalaiD5.CentralAt.source_capacity, KalaiD5.CentralAt.source_envelope_three_mul, KalaiD5.CentralAt.five_mul_ncard_le_natCard_of_polygonDefect_lt_six}\leanok\uses{thm:prc-source-ledger}
+In the same setting: a source prism-adjacent to two distinct sources forces $V\ge16$; two non-adjacent sources selecting no $K_4$ force $V\ge12$; if $t_X\le10$ and a source exists, $A\le t_X-5$; if $t_X\le9$ then $A\le4$ and $A\ge2$ gives $V\ge3A$; if $V<6$ the five-node stars of the sources are disjoint, so $5A\le t_X$.
+\end{theorem}
+\begin{proof}\leanok
+Adjacent sources share exactly three square orbits, non-adjacent ones zero or two complementary ones; each endpoint of a source path has at least five nontriangular squares, giving $2(5+5-2)$. A component on three or more nodes has a common eight-label support, and the omitted pair lies in five further nodes.
+\end{proof}
+
+\begin{theorem}[Product payment]\label{thm:prc-D-payment}
+\lean{KalaiD5.CentralAt.ncard_typeD_mul_le_polygonDefect, KalaiD5.CentralAt.three_mul_ncard_typeD_le_polygonDefect}\leanok
+If $X$ (centred, full-dimensional, five-dimensional) has at most twenty vertices, $d$ nodes of type $\mathrm D$ and $A$ of type $\mathrm A$, then $V\ge d\lceil(d-1+A)/2\rceil$; if all facets are simple, $V\ge3d$.
+\end{theorem}
+\begin{proof}\leanok
+A $\mathrm D$-node is prism-adjacent to every other $\mathrm D$ or $\mathrm A$ node; each simple prism neighbour forces a nontriangular square of $\mathrm D$, and a square serves at most two prisms.
+\end{proof}
+
+\section{Sixteen-vertex square budgets}
+Here $X$ is centred, full-dimensional, five-dimensional, with sixteen vertices; $x=x(X)$, \emph{high} nodes have $u\ge2$, and $\sum_{\rm high}\kappa$ is their total square cost.
+
+\begin{theorem}[Weighted links and local square prices]\label{thm:prc-square-prices}
+\lean{KalaiD5.CentralAt.finsum_pairLift_squareWeight_le, KalaiD5.PolytopeSet.three_mul_toricG2_le_squareCost, KalaiD5.PolytopeSet.three_sub_vertexSurplus_le_squareCost, KalaiD5.PolytopeSet.signature_of_squareCost_eq_zero}\leanok\uses{thm:prc-square-remainder}
+(a) $\sum_{X/\pm}\omega\le2V$. (b) A four-polytope with $v\le3$, $u\ge2$, not a pyramid if $v=3$, has $\kappa\ge\max(3g,3-v)$; if $\kappa=0$ then $v=3$, $g=0$ and either $(u,z,e)=(2,1,2)$ or $u=4$, $\rho=0$ and all facets have at most five vertices.
+\end{theorem}
+\begin{proof}\leanok
+(a) On eight pairs, a square with triangular link has two square-pyramid ridges, so triangular links number at most $\sum b$; then $q\le4(q-3)+3[q=3]$. (b) Case analysis on $v$ with $\kappa=3+6u-9v+\rho$, Lemma~\ref{lem:prc-moments} and the gap for $\rho$.
+\end{proof}
+
+\begin{theorem}[Sixteen-vertex price and gap]\label{thm:prc-sixteen}
+\lean{KalaiD5.CentralAt.finsum_pairLift_squareCost_eq, KalaiD5.CentralAt.sixteen_slack, KalaiD5.CentralAt.thirty_six_le_excess_of_ncard_eq_sixteen, KalaiD5.CentralAt.three_le_charge_and_facetSurplus_of_isFullFacet, KalaiD5.CentralAt.three_le_squareCost_of_isFullFacet_of_fv_five_le_eighteen}\leanok\uses{thm:prc-square-prices, lem:prc-ledger, prop:prc-edge-floors}
+If no full facet of $X$ is of type $\mathrm A$, then $3k+3\sigma_X+\sum_{\rm high}\kappa\le3(x-32)$. If moreover no full facet is a pyramid, then $x\ge36$. If also $f_1(X)<64$, full facets have $u,e\ge3$, and $\kappa\ge3$ when $f_4(X)\le18$.
+\end{theorem}
+\begin{proof}\leanok
+Sum $\kappa$ over nodes: simplices cost $3$, $\mathrm E,\mathrm L$ cost $0$, and the ledger gives $\sum_{X/\pm}\omega-2V=3k+3\sigma_X+\sum_{\rm high}\kappa-3(x-32)$; apply (a). At $x=32$ all highs have zero cost, hence charge four ($\mathrm P_0$ needs $64$ edges), and the flag identity yields $3(f_4/2+h)=35$; finally $x\equiv0\pmod4$.
+\end{proof}
+
+\begin{theorem}[Ridge-square price and polar cut]\label{thm:prc-ridge-square}
+\lean{KalaiD5.CentralAt.ridge_square_price, KalaiD5.CentralAt.polar_scalar_cut}\leanok\uses{thm:prc-sixteen}
+Suppose $f_4(X)\le20$, $f_1(X)\le60$, no full facet is of type $\mathrm A$ or a pyramid, and full facets have $\kappa>0$. With $K=3\sigma_X+\sum_{\rm high}\kappa$ and $p=t_X$, $S_X-p+G_X\le K$, strictly if a full facet exists and $f_1(X)<60$. Unconditionally, $136-6f_4(X)+2k+2G_{X^\circ}+4G_X\le6x(X^\circ)-3x$.
+\end{theorem}
+\begin{proof}\leanok
+Pointwise $\hat\kappa\ge e-1+g+\eta$ via Lemma~\ref{lem:prc-moments}; the cut sums $u+v+g\le3e$ (from $2g\le z$ on facets with at most eight vertices) over the nodes of $X$, $U_X+B_X+G_X\le3S_X$, and rewrites it with the ledger.
+\end{proof}
+
+\section{Eighteen-vertex potentials, packets and face-number cuts}
+
+\begin{theorem}[Potentials, packets and cuts]\label{thm:prc-eighteen}
+\lean{KalaiD5.CentralAt.coupled_eighteen_potential, KalaiD5.CentralAt.coupled_eighteen_potential_polar, KalaiD5.PolytopeSet.toricG2_add_one_le_charge_of_capped, KalaiD5.CentralAt.packet_stress_budget, KalaiD5.CentralAt.eighteen_face_price_two, KalaiD5.CentralAt.eighteen_face_price_three}\leanok\uses{thm:prc-source-ledger, thm:prc-source-capacity, thm:prc-stress-prices}
+Let $P$ be centred, full-dimensional, five-dimensional, reduced, with $f_0(P)=18$. (a) $75y\ge3E+1914-36m+30k+8n_E$ and $15E\ge10N+230+10k+5U_Q+10(2U_Q-U_P)+9n_E\ge10N+230$. (b) A four-polytope with $f_0\le9$ and a square-pyramid facet has $1+g\le u$; hence an eighteen-vertex shore without $\mathrm D$ facets and $V<6$ has $4A+G_X\le U_X$. (c) If $m\le18$ and $Q$ has no $\mathrm D$ facet, $9\tau(P)+32n_E\le3(56f_1-15f_3+3m-2352)$; if $m\le20$, $3\tau(P)+32n_E\le3(56f_1-15f_3+7m-2378)$, where $f_i=f_i(P)$.
+\end{theorem}
+\begin{proof}\leanok
+(a) Sum $v\le2e+[F\cong\mathrm A]$ over nodes ($B_P\le2S_P+A$) and combine with the source incidence budget, the palette sum, $2U_Q-U_P\ge0$ and $G_Q\ge0$. (b) At $V<6$ each source has four distinct targets carrying full prism packets, each paying $1+g\le u$. (c) Combine the source excess price with opposite stress estimates (sixteen-vertex price, or $4g\le3u$ without $\mathrm D$) and the flag identity $G_P=\tau(P)-k$ (Euler on the stress sums).
+\end{proof}
+At $V<6$ with all facets of charge at most three, a $K_4$-selecting source and its four targets form a closed block with sums $(B,U,S,G)=(11+h,4+2h,5+3h,0)$, $h$ the number of targets of signature $\mathrm C_8=(3,3,6,4,0)$.
+
+\section{Use in the endpoint rows}
+The fourteen-vertex row uses cube intervals. On a sixteen-vertex side, Theorem~\ref{thm:prc-sixteen} drives $(16,16)$ (with the cost floor $\kappa\ge3$), and Theorems~\ref{thm:prc-sixteen}, \ref{thm:prc-ridge-square} drive $(16,18)$ and $(16,\ge20)$. On an eighteen-vertex side, Theorems~\ref{thm:prc-charged}, \ref{thm:prc-source-capacity} and the face cuts give $(16,18)$ and $(18,18)$; the row $(18,20)$ adds the source ledger, packet budget and closed blocks; $(18,\ge22)$ uses the potentials. Theorem~\ref{thm:prc-D-payment} serves $(20,20)$ and $(20,22)$.

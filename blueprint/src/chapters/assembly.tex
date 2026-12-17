@@ -1,0 +1,64 @@
+\chapter{Completion of the proof}
+\label{chap:assembly}
+
+All rows have now been excluded. This chapter collects them and closes the argument.
+
+\begin{theorem}[The strict contracts hold]
+\label{thm:strict-contracts}
+\lean{KalaiD5.strictContracts}
+\leanok
+\uses{def:strict-contracts, thm:row-14, thm:row-16-16, thm:row-16-18, thm:row-16-20,
+thm:row-16-22, thm:row-16-24, thm:row-18-18, thm:row-18-20, thm:row-18-22, thm:row-20-20}
+Every strict row of Definition~\ref{def:strict-contracts} holds.
+\end{theorem}
+\begin{proof}
+\leanok
+Each conjunct is one of the row theorems: the rows \((14,m)\) and \((m,14)\) are
+Theorem~\ref{thm:row-14}; the rows with smaller count \(16\) are
+Theorems~\ref{thm:row-16-16}--\ref{thm:row-16-24}; those with smaller count \(18\) are
+Theorems~\ref{thm:row-18-18}--\ref{thm:row-18-22}; and \((20,20)\) is
+Theorem~\ref{thm:row-20-20}.
+\end{proof}
+
+\begin{theorem}[The equality contracts hold]
+\label{thm:eq-contracts}
+\lean{KalaiD5.eqContracts, KalaiD5.residualOfEq}
+\leanok
+\uses{def:eq-contracts, thm:residual-eq, thm:row-14, thm:row-16-16, thm:row-16-18,
+thm:row-16-20, thm:row-16-22, thm:row-16-24, thm:row-18-18, thm:row-18-20, thm:row-18-22,
+thm:row-20-20, thm:row-20-22}
+The residual reduction on the equality branch holds, and every equality row of
+Definition~\ref{def:eq-contracts} holds.
+\end{theorem}
+\begin{proof}
+\leanok
+The residual reduction is Theorem~\ref{thm:residual-eq}. The equality rows are the equality
+parts of the row theorems of Chapters~\ref{chap:endpoints-small}
+and~\ref{chap:endpoints-large}; the rows \((16,26)\) and \((18,24)\) are proved together with
+\((16,24)\) and \((18,22)\) respectively, and \((20,22)\) is Theorem~\ref{thm:row-20-22}.
+\end{proof}
+
+\paragraph{Proof of the main theorems.} Theorem~\ref{thm:main-bound} is the bound assembly
+(Theorem~\ref{thm:assembly-bound}) applied to Theorem~\ref{thm:strict-contracts}.
+Theorems~\ref{thm:main-equality} and~\ref{thm:main-equality-std} are the equality assembly
+(Theorem~\ref{thm:assembly-equality}) applied to Theorem~\ref{thm:eq-contracts}.
+
+\begin{remark}
+In the formal development the two assembly theorems are implications whose hypotheses are the
+propositions \texttt{StrictContracts}, \texttt{ResidualOfEq} and \texttt{EqContracts}. The main
+theorems are obtained by applying them to the proofs \texttt{strictContracts},
+\texttt{residualOfEq} and \texttt{eqContracts}; no hypothesis beyond those of the main theorems
+remains. The only axioms used are the three standard ones of Lean and mathlib (propositional
+extensionality, quotient soundness and choice).
+\end{remark}
+
+\begin{remark}[Vertex--facet pairs of equality]
+For a five-dimensional Hanner polytope the pair \(\{f_0,f_4\}\) is one of
+\[
+ \{10,32\},\qquad\{12,24\},\qquad\{14,20\},\qquad\{16,18\},
+\]
+as one checks from the four-dimensional Hanner face vectors and the product and free-sum
+constructions. The rows \((14,20)\) and \((16,18)\) therefore contain Hanner polytopes; they are
+excluded in the equality rows only because those rows assume residuality, which fails for every
+Hanner polytope (Lemma~\ref{lem:residual-not-hanner}).
+\end{remark}

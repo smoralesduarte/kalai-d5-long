@@ -1,0 +1,272 @@
+\chapter{The eighteen- and twenty-vertex rows}\label{chap:endpoints-large}
+
+This chapter closes the rows with $\min(n,m)\in\{18,20\}$: as strict rows have $N\le40$
+(Corollary~\ref{cor:N-upper}) and equality rows $N\le42$, these are the strict rows $(18,18)$,
+$\{18,20\}$, $\{18,22\}$, $(20,20)$ and the equality rows $(18,18)$, $\{18,20\}$, $\{18,22\}$,
+$\{18,24\}$, $(20,20)$, $\{20,22\}$ (braces: both orientations). $P$ is a full-dimensional
+polytope centred at $0$ in a five-dimensional real vector space, $Q=P^\circ$.
+
+\section{Shores, nodes and the common ledger}
+
+A \emph{shore} is $X\in\{P,Q\}$, with $X^\circ$ the other one, and $x(X)=2f_1(X)-5f_0(X)$, so
+$x=x(P)$, $y=x(Q)$. A \emph{node} of $X$ is an antipodal pair $\{F,-F\}$ of facets; there are
+$t_X=f_4(X)/2$ nodes. A facet $F$ carries the local signature $(v,u,z,e,g)$: $v=f_0(F)-5$, the charge
+$u=f_1(F)-2f_0(F)$, the flag defect $z=f_{03}(F)-2f_0(F)-f_1(F)$, $e=f_3(F)-5$ and $g=g_2^{\mathrm{tor}}(F)$
+(local signatures, Chapter~\ref{chap:local-incidences}); they are invariant under $F\mapsto -F$.
+Summing over the nodes of $X$ gives $U_X,B_X,Z_X,S_X,G_X$, and $r=U_P$, $s=U_Q$. $A_X$ counts
+\emph{source} nodes (facets of type $A=\Delta_3\times\Delta_1$), $\sigma_X$ simplex nodes ($v=0$),
+$n_E(X)$ nodes of type $E=\mathrm{pyr}^2(\Delta_1\times\Delta_1)$; $D=\Delta_2\times\Delta_2$. The
+incidence surplus is $k=(f_{04}-4N+8)/2$, the polygon defect is
+$V=\sum_C(f_0(C)-3)(\#\{\text{facets}\supseteq C\}-3)$ over the $2$-faces $C$ (and $V(Q)=V(P)$), and
+$\tau(X)=g_2^{\mathrm{tor}}(X)-5$. Two nodes are \emph{prism-adjacent} if representatives meet in a
+ridge with six vertices. A facet is \emph{full} if every vertex of $X$ lies in $F\cup -F$. An
+eighteen-vertex shore is \emph{reduced} if no facet has type $D$ or signature $(4,1,1,2,0)$,
+$(4,2,6,4,0)$ or $(4,2,3,3,0)$. All quantities are integers.
+
+\begin{lemma}[The common ledger]\label{lem:enl-ledger}
+\lean{KalaiD5.CentralAt.two_mul_finsum_pairLift_facetSurplus_polar, KalaiD5.CentralAt.finsum_pairLift_toricG2_eq_toricTau_sub, KalaiD5.PolytopeSet.finsum_pairLift_toricG2_nonneg, KalaiD5.CentralAt.fourteen_le_coupling_sum_of_toricTau_eq_two}
+\leanok
+\uses{thm:global-slack, thm:coupling, lem:mod-four, cor:N-lower, thm:stress-dimension, lem:prc-ledger, prop:loc-facet-sums}
+With $q=(243-\sface(P))/4$:
+(a) $x+y=240-5N-4q$, $x\equiv n$ and $y\equiv m \pmod 4$, $N\ge 30$;
+(b) $k\ge0$, $\tau(P)+\tau(Q)+V=4k+10$ and $2r+2s+V+6q=378-9N$, with $r,s,V\ge0$;
+(c) $2B_P=f_{04}-5m$, $2B_Q=f_{04}-5n$, $2S_P=y$, $2S_Q=x$, $Z_P=2s-r$, $Z_Q=2r-s$,
+$G_P=B_P-3S_P+2s$, $G_Q=B_Q-3S_Q+2r$, and $G_X=\tau(X)-k\ge0$ for both shores;
+(d) (stress gap) if $\tau(X)=0$ then $V=0$; if $\tau(X)=2$ then $V+\tau(P)+\tau(Q)\ge 14$.
+\end{lemma}
+\begin{proof}\leanok
+Global face-number relations of the counting chapter, and facet sums halved over antipodal pairs;
+$g_2^{\mathrm{tor}}\ge0$ on facets; the stress gap compares $2\sum_F g_F=4\tau(X)-4k$ with the
+middle-face stress theorem.
+\end{proof}
+
+\begin{lemma}[Prices on an eighteen-vertex shore]\label{lem:enl-eighteen}
+\lean{KalaiD5.CentralAt.two_hundred_sixty_seven_le_faceCount_of_typeD, KalaiD5.CentralAt.four_mul_finsum_toricG2_le_three_mul, KalaiD5.CentralAt.source_envelope_three_mul_sourcePairs, KalaiD5.CentralAt.natCard_sourcePairs_le_two}
+\leanok
+\uses{cor:prc-reduced, thm:prc-charged, thm:prc-source-capacity, thm:prc-source-ledger}
+Let $X$ be a shore with $f_0(X)=18$.
+(a) A facet of type $D$ forces $\sface(X)\ge267$; $X$ is reduced if $\sface(X)\le239$ or $x(X)<42$.
+(b) Without facets of type $D$, $4G_X\le 3U_X$.
+(c) If $X$ is reduced, $f_1(X)\le62$ and no full facet is a pyramid, then
+$S_X+B_X-2U_X-t_X+\sigma_X\le 3A_X$ (global price) and $B_X+G_X-2U_X\le 3A_X$ (incidence--stress price).
+(d) If $t_X\le9$: $A_X\le4$, and $A_X\ge2$ implies $3A_X\le V$. If $t_X\le10$: $A_X>0$ implies
+$A_X\le t_X-5$, and $V<12$ implies $A_X\le2$.
+\end{lemma}
+\begin{proof}\leanok
+A $D$ facet has nine vertices, hence is full, and the full-facet count gives (a); the other excluded
+signatures force $\sface(X)\ge243$ and $f_1(X)\ge66$. (b) sums $4g\le 3u$ over facets with at most
+nine vertices. (c) sums the charged-node prices $v\le u+1$, $v\le e+1$, $e+v\le 2u+1$, $v+g\le2u$,
+proved from local signatures and the exclusion of full pyramids. (d) is the source geometry of
+Chapter~\ref{chap:local-prices}: a source has exactly four prism neighbours, pairwise not
+prism-adjacent, and two non-adjacent sources cost $V\ge12$.
+\end{proof}
+
+\begin{lemma}[Eighteen-vertex potentials]\label{lem:enl-potential}
+\lean{KalaiD5.CentralAt.common_eighteen_potential, KalaiD5.CentralAt.common_eighteen_potential_polar}
+\leanok
+\uses{lem:enl-ledger, lem:enl-eighteen, thm:prc-eighteen}
+Let $n=18$. If $P$ is reduced, then $15E\ge 10N+230$. If $\sface(P)\le266$, then $y+2E\ge N+58$.
+The same holds with $P,Q$ and $x,y$ exchanged when $m=18$.
+\end{lemma}
+\begin{proof}\leanok
+Exact identities plus nonnegative terms. For the second,
+$3(y+2E-N-58)=2Z_Q+D'+6k+12h+6G_P$ with $Z_Q=2r-s\ge0$, $h=2S_P+A_P-B_P\ge0$ (summing
+$v\le 2e$, or $v\le 2e+1$ at sources, over facets without type $D$), and
+$D'=4V+4r-2s-12A_P\ge 2n_E(P)$ (the source incidence budget); $\sface(P)\le266$ excludes $D$
+facets by Lemma~\ref{lem:enl-eighteen}(a). The first adds the palette sum of a reduced shore.
+\end{proof}
+
+\section{The balanced row (18,18)}
+
+\begin{lemma}\label{lem:enl-thirty}
+\lean{KalaiD5.CentralAt.excess_eq_thirty_of_eighteen_eighteen}
+\leanok
+\uses{lem:enl-ledger, lem:enl-eighteen}
+If $P$ is residual, $\sface(P)=243$ and $n=m=18$, then $x=y=30$.
+\end{lemma}
+\begin{proof}\leanok
+The integer core of the strict proof below at $q=0$; reducedness comes from $x(X)<42$.
+\end{proof}
+
+\begin{lemma}[The balanced shore]\label{lem:enl-balanced-shore}
+\lean{KalaiD5.CentralAt.false_of_eighteen_eighteen_shore, KalaiD5.CentralAt.balanced_shore_ledger, KalaiD5.CentralAt.charged_deficit_equalities, KalaiD5.CentralAt.pairLift_toricG2_le_one_of_toricTau_le_four, KalaiD5.CentralAt.prismNeighbours_of_source, KalaiD5.CentralAt.mem_prismNeighbours_of_natCard_eq_nine, KalaiD5.PolytopeSet.exists_prism_facet_of_two_mul_charge_lt}
+\leanok
+\uses{lem:enl-ledger, lem:enl-eighteen}
+No shore $X$ has $f_0(X)=f_4(X)=18$, $x(X)=x(X^\circ)=30$, no full pyramidal facet and
+$U_X\le U_{X^\circ}$.
+\end{lemma}
+\begin{proof}\leanok
+The ledger, the global price and the source envelope give $A_X\in\{1,2\}$, $\sigma_X=0$,
+$V=4A_X-2$, $\tau(X)=4$, $G_X=5-A_X$, and over the charged nodes $\sum\varepsilon=1$,
+$\sum(e-u)=1$, $\sum\ell=A_X$, where $\varepsilon=u+1-v\ge0$, $\ell=u-1-g\ge0$. Since $\tau(X)\le4$
+and $G_X\ge3$, $g\le1$ at every node. By the charged deficit equalities a node with $\varepsilon=0$
+has $e=u$, so the unique node with $\varepsilon=1$ has $v=u$, $e=u+1$ and $\ell\ge2$; hence $A_X=2$,
+$V=6$, and every other charged node has $v=u+1$, $e=u$, $\ell=0$, so $(u,g)\in\{(1,0),(2,1)\}$. Then
+every ridge has at most six vertices, and every charged facet has $2u<v+e+g$, hence a ridge of type
+$\Delta_2\times\Delta_1$. The two sources are prism-adjacent and with their prism neighbours cover
+at most eight of the nine nodes; a facet with a prism ridge lies in one of these neighbourhoods, so
+the ninth (charged) node has none, a contradiction.
+\end{proof}
+
+\begin{theorem}[The row $(18,18)$]\label{thm:row-18-18}
+\lean{KalaiD5.strictRow_eighteen_eighteen, KalaiD5.eqRow_eighteen_eighteen}
+\leanok
+\uses{def:strict-row, def:eq-row, def:residual, thm:residual-strict, lem:enl-ledger, lem:enl-eighteen, lem:enl-thirty, lem:enl-balanced-shore}
+$\mathrm{StrictRow}(18,18)$ and $\mathrm{EqRow}(18,18)$ hold.
+\end{theorem}
+\begin{proof}\leanok
+Strict: $q\ge1$ and $N=36$ give $x+y=60-4q$; let $X$ be the shore of smaller excess $\xi\le\xi'$,
+so $\xi\le28$. The ledger gives $B_X=B_{X^\circ}=k+23$, $t_X=9$, $2S_X=\xi'$, $V=54-6q-2U_X-2U_{X^\circ}$.
+By Lemma~\ref{lem:enl-eighteen}(a) and the strict residual facts on each shore (no full pyramid),
+both shores are reduced without $D$ facets, and $f_1(X)\le 59$, so the global price gives
+$S_X+k+14-2U_X\le3A_X$. If $A_X\ge2$, then $3A_X\le V$, and with $G_X\ge0$ this yields
+$4\xi'\le126-12q$, against $\xi'\ge30-2q$, $\xi'\equiv2\pmod4$. So $A_X\le1$, $4U_X\ge\xi'+22+2k$,
+and $G_X,V\ge0$ give $4\xi'\le132-12q$, leaving $(q,\xi,\xi')\in\{(1,26,30),(2,26,26)\}$. There
+$3U_{X^\circ}\ge4G_{X^\circ}=4(k+23-\tfrac32\xi+2U_X)$ gives $2U_X+2U_{X^\circ}>54-6q$, against $V\ge0$.
+Equality: Lemma~\ref{lem:enl-thirty} gives $x=y=30$; apply Lemma~\ref{lem:enl-balanced-shore} to the
+shore $P$ or $Q$ of smaller charge sum, using the residual hypothesis for the pyramid condition.
+\end{proof}
+
+\section{The rows (20,18) and (18,20)}
+
+\begin{lemma}[The saturation profile]\label{lem:enl-1820-profile}
+\lean{KalaiD5.CentralAt.excess_eq_of_twenty_eighteen, KalaiD5.CentralAt.excess_eq_of_eighteen_twenty, KalaiD5.CentralAt.resource_sum_polar, KalaiD5.CentralAt.le_four_mul_chargeSum_polar_of_fv_five_eq, KalaiD5.CentralAt.eighteen_face_price_three_polar}
+\leanok
+\uses{lem:enl-ledger, lem:enl-eighteen}
+If $\sface(P)=243$ and $(n,m)=(20,18)$, then $(x,y)=(24,26)$; if $(n,m)=(18,20)$, then $(x,y)=(26,24)$.
+\end{lemma}
+\begin{proof}\leanok
+Take $(n,m)=(20,18)$, $N=38$. Two charge bounds on the eighteen-vertex shore $Q$, the resource sum
+$2s+2k+82-N\le 3x$ and $4s\ge 3y-4N+98-2k$ (which is $G_P\ge0$), give $9x\ge184-12q$. The opposite
+stress price on the reduced shore $Q$ gives $6\tau(Q)+64n_E(Q)\le3(56y-15x-61n+284)$, so with
+$\tau(Q)=G_Q+k\ge0$ one gets $71x\le1864-224q$ ($Q$ is reduced since $y<42$). At $q=0$,
+$x\equiv0\pmod4$ leaves $x=24$, $y=26$.
+\end{proof}
+
+\begin{lemma}[The one-source shore]\label{lem:enl-1820-shore}
+\lean{KalaiD5.CentralAt.false_of_twenty_eighteen_shore, KalaiD5.CentralAt.twenty_eighteen_shore_ledger, KalaiD5.CentralAt.exists_source_of_twenty_eighteen, KalaiD5.CentralAt.low_charge_block_sums, KalaiD5.CentralAt.joint_ridge_moments_le_finsum_pairCharge}
+\leanok
+\uses{lem:enl-ledger, lem:enl-eighteen}
+No shore $X$ has $f_0(X)=18$, $f_4(X)=20$, $x(X)=26$, $x(X^\circ)=24$ and no full pyramidal facet.
+\end{lemma}
+\begin{proof}\leanok
+$X$ is reduced with ten nodes. The ledger, the prices $3(U_X-U_{X^\circ})\ge G_X$ and
+$3A_X\ge 24+k-2U_X+\sigma_X$, the packet-charge bound, the source capacity $A_X\le5$, the
+three-source bound and the source matching payment $6A_X\le V+2U_X-U_{X^\circ}$ (for $V<16$) force
+$A_X=1$, $U_X=11$, $U_{X^\circ}=7$, $V=0$, $k+\sigma_X\le1$, all charges at most three, and
+$\sum(u+1-v)=\sum(e+1-v)=1-k-\sigma_X$ over the charged nodes. The unique source $F_0$ selects a
+$K_4$ and its four prism neighbours have $v=2$; its star has $(\sum v,\sum u,\sum z)=(11,4,0)$ and is
+closed under nontetrahedral ridges. The remaining five nodes have $\sum u=7$, $\sum z=3$, $e=u$ at
+charged nodes, so some charged node $F$ has $u_F\ge2+\varepsilon_F$ and $z_F\ge1$, and the others
+have $z\le2$, $v\le u+1$. The selected ridge price then gives $2(u_F+v_F-e_F)\le 7-u_F$, i.e.\
+$3u_F-2\varepsilon_F\le5$, a contradiction.
+\end{proof}
+
+\begin{theorem}[The rows $\{18,20\}$]\label{thm:row-18-20}
+\lean{KalaiD5.strictRow_eighteen_twenty, KalaiD5.strictRow_twenty_eighteen, KalaiD5.eqRow_twenty_eighteen}
+\leanok
+\uses{def:strict-row, def:eq-row, def:residual, lem:enl-ledger, lem:enl-eighteen, lem:enl-1820-profile, lem:enl-1820-shore}
+$\mathrm{StrictRow}(18,20)$, $\mathrm{StrictRow}(20,18)$, and $\mathrm{EqRow}(20,18)\wedge\mathrm{EqRow}(18,20)$.
+\end{theorem}
+\begin{proof}\leanok
+Strict, $(n,m)=(20,18)$ (the other orientation is the same with $P,Q$ exchanged). The two bounds of
+Lemma~\ref{lem:enl-1820-profile} at $q\ge1$ force $q=1$, $x=20$, $y=26$. Then $B_Q=k+22$,
+$G_Q=2r+k-8$, $V=30-2r-2s$, $s+k\le8$ and $2s+k\ge12$. As $f_1(Q)=58$ and $P$ is residual, the
+incidence--stress price gives $3A_Q\ge14+2r+2k-2s$, and the source excess budget
+$6A_Q+n_E\le 3(E-N+12)-2s-5r$ then yields $3r+2k\le16$. At $r=5$, $k=0$ and $\tau(Q)=2$ violate the
+stress gap; at $r=4$, $k=0$ gives $\tau(Q)=0$, $V=0$, $s=11$, while for $k\ge1$ the two source
+bounds give $s\ge6$, so $V<12$ and $A_Q\le2$, against $3A_Q\ge6+4k$. So $r\le3$; then $k\ge2$ (from
+$G_Q\ge0$), $A_Q>0$, the source capacity gives $A_Q\le5$, hence $r=3$, $k=2$, $s\in\{5,6\}$, and
+the source matching payment $6A_Q\le V+2s-r=21$ contradicts $3A_Q\ge24-2s\ge12$.
+Equality: Lemma~\ref{lem:enl-1820-profile}, then Lemma~\ref{lem:enl-1820-shore} on the
+eighteen-vertex shore, using the residual hypothesis for the pyramid condition.
+\end{proof}
+
+\section{Eighteen vertices against at least twenty-two}
+
+\begin{lemma}[Larger opposite shores]\label{lem:enl-eighteen-large}
+\lean{KalaiD5.CentralAt.fv_five_lt_of_fv_one_eq_eighteen, KalaiD5.CentralAt.fv_one_lt_of_fv_five_eq_eighteen}
+\leanok
+\uses{lem:enl-ledger, lem:enl-potential}
+If $\sface(P)\le243$ and $n=18$, then $m<22$; if $\sface(P)\le243$ and $m=18$, then $n<22$.
+\end{lemma}
+\begin{proof}\leanok
+For $n=18$ and $N\ge40$: $x\le E=240-5N-4q\le40<42$, so $P$ is reduced, and
+$15E\ge10N+230$ gives $85N+60q\le3370<85\cdot40$.
+\end{proof}
+
+\begin{theorem}[The rows $\{18,22\}$ and $\{18,24\}$]\label{thm:row-18-22}
+\lean{KalaiD5.strictRow_eighteen_twentyTwo, KalaiD5.strictRow_twentyTwo_eighteen, KalaiD5.eqRow_eighteen_large}
+\leanok
+\uses{def:strict-row, def:eq-row, lem:enl-ledger, lem:enl-potential, lem:enl-eighteen-large}
+$\mathrm{StrictRow}(18,22)$, $\mathrm{StrictRow}(22,18)$, and the equality rows
+$(18,22)$, $(22,18)$, $(18,24)$, $(24,18)$.
+\end{theorem}
+\begin{proof}\leanok
+Strict, $(n,m)=(18,22)$: $N=40$, $q\ge1$, so $E\le36$, and $y+2E\ge98$. On the $22$-vertex shore
+$Q$ every facet has at most eleven vertices, so $v\le4e$ and $B_Q\le4S_Q$; with $2B_Q=2k+62$ and
+$2S_Q=x$ this gives $x\ge16$, hence $3E\ge114$, a contradiction. $(22,18)$ is symmetric. The
+residual hypothesis is not used. Equality rows: Lemma~\ref{lem:enl-eighteen-large}.
+\end{proof}
+
+\section{The balanced row (20,20)}
+
+\begin{lemma}[Saturation at twenty]\label{lem:enl-2020-sat}
+\lean{KalaiD5.CentralAt.excess_eq_twenty_of_twenty_twenty, KalaiD5.CentralAt.excess_twenty, KalaiD5.CentralAt.excess_eq_twenty_of_chargeSum_eq_zero, KalaiD5.CentralAt.pairCharge_gap, KalaiD5.CentralAt.fifteen_le_pairLift_facetLoss_polar_of_pairCharge_eq_three, KalaiD5.CentralAt.three_mul_chargeSum_add_le_two_mul_finsum_facetLoss_polar, KalaiD5.CentralAt.two_mul_chargeSum_add_le_finsum_facetLoss_polar}
+\leanok
+\uses{lem:enl-ledger}
+If $\sface(P)\le243$ and $n=m=20$, then $x=y=20$ (so $q=0$).
+\end{lemma}
+\begin{proof}\leanok
+Facets have at most ten vertices, so the loss $\lambda=4e-v$ is nonnegative; hence $x,y\ge16$,
+$x\equiv y\equiv0\pmod4$, $x+y=40-4q$. Suppose $x=16$. Charge sums $r=s=0$ would give $x=20$, so
+$r,s\ge2$; the slack identity reads $2r+2s+V+6q=18$, and $\Lambda_Q=\sum_Q\lambda=6-k$. As
+$r+s\le9$, a node of $Q$ of charge three would have $\lambda\ge15$, so $u\le2$ on $Q$, and the loss bound $2\lambda\ge3u+2z$
+summed gives $4r+s\le12-2k$, so $r=2$; then $u\le1$ on $Q$, and $\lambda\ge2u+z$ gives $s+4\le6-k$,
+so $s=2$, $k=0$. Now $V=10-6q$ and $G_P=6q-6\ge0$ force $q=1$, $G_P=0$, so $\tau(P)=0$ and $V=0$
+by the stress gap, against $V=4$. The case $y=16$ is polar.
+\end{proof}
+
+\begin{lemma}[The saturated shore]\label{lem:enl-2020-shore}
+\lean{KalaiD5.CentralAt.false_of_twenty_twenty_shore, KalaiD5.CentralAt.twenty_twenty_shore_ledger, KalaiD5.CentralAt.twenty_twenty_budgets, KalaiD5.CentralAt.ncard_large_nodes_le_seven, KalaiD5.CentralAt.ncard_typeD_le_two_of_E2}
+\leanok
+\uses{lem:enl-ledger, lem:enl-2020-sat, thm:prc-D-payment}
+No shore $X$ has $f_0(X)=f_4(X)=20$, $x(X)=x(X^\circ)=20$ and $U_X\le U_{X^\circ}$.
+\end{lemma}
+\begin{proof}\leanok
+The ledger gives $2U_X+2U_{X^\circ}+V=18$, $S_X=10$, $G_X=2U_{X^\circ}+k-4$, $U_X,U_{X^\circ}\ge2$ and
+$u\le2$ everywhere. Let $G_+,X_+$ sum $g,e$ over charged nodes, and $d,A,j$ count the $D$, $A$ and
+$(v,u)=(4,1)$ nodes. Then $2G_+\le U_X$, $X_+\le2U_X$, $3X_+\le5U_X+2U_{X^\circ}-6G_+$,
+$G_X=d+G_+$, $S_X=A+d+X_+$; the product-square payment gives $d\lceil(d-1+A)/2\rceil\le V$; a $D$
+node forces $A+d+j\le7$, and a $(4,1)$ node forces $d\le2$. A case analysis with the stress gap leaves
+$U_X=U_{X^\circ}=3$, all charged nodes units, $j=0$, $d=2+k\ge3$, $A=7-d$; then $6=V\ge3d\ge9$.
+\end{proof}
+
+\begin{theorem}[The row $(20,20)$]\label{thm:row-20-20}
+\lean{KalaiD5.strictRow_twenty_twenty, KalaiD5.eqRow_twenty_twenty}
+\leanok
+\uses{def:strict-row, def:eq-row, lem:enl-2020-sat, lem:enl-2020-shore}
+$\mathrm{StrictRow}(20,20)$ and $\mathrm{EqRow}(20,20)$ hold.
+\end{theorem}
+\begin{proof}\leanok
+Strict: Lemma~\ref{lem:enl-2020-sat} gives $x+y=40$, so $q=0$, against $\sface(P)\le239$ (the formalization runs
+the $q\ge1$ branch of that argument directly). Equality: apply Lemma~\ref{lem:enl-2020-shore} to $P$
+if $r\le s$, to $Q$ otherwise. Neither uses the residual hypothesis.
+\end{proof}
+
+\section{The row (20,22)}
+
+\begin{theorem}[The rows $\{20,22\}$]\label{thm:row-20-22}
+\lean{KalaiD5.eqRow_twenty_twentyTwo, KalaiD5.CentralAt.fv_five_ne_twenty_of_fv_one_eq_twentyTwo, KalaiD5.CentralAt.fv_one_ne_twenty_of_fv_five_eq_twentyTwo, KalaiD5.PolytopeSet.combEquiv_typeD_of_toricG2_pos, KalaiD5.PolytopeSet.toricG2_le_one_of_charge_eq_zero}
+\leanok
+\uses{def:eq-row, lem:enl-ledger, thm:prc-D-payment}
+No $P$ with $\sface(P)\le243$ has $(n,m)=(22,20)$ or $(20,22)$; in particular
+$\mathrm{EqRow}(20,22)\wedge\mathrm{EqRow}(22,20)$.
+\end{theorem}
+\begin{proof}\leanok
+Take $(n,m)=(22,20)$. At $N=42$ the slack identity gives $2r+2s+V+6q=0$, so $r=s=V=q=0$ and every
+facet is simple. On $Q$ (twenty vertices) the product-square payment $3d\le V=0$ excludes $D$; a
+simple facet with at most eleven vertices and positive stress has type $D$, so $G_Q=0$ and
+$G_P=G_P+G_Q=10+2k$. Each of the ten nodes of $P$ has $g\le1$, so $k=0$ and every node has type $D$,
+$v=4$: $B_P=40$, whereas $2B_P=f_{04}-5m$ gives $B_P=30+k=30$.
+\end{proof}

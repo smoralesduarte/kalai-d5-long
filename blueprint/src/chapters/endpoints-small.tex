@@ -1,0 +1,270 @@
+\chapter{The fourteen- and sixteen-vertex rows}
+\label{chap:endpoints-small}
+
+This chapter proves the strict and equality rows (Definitions~\ref{def:strict-row}, \ref{def:eq-row}) whose
+smaller count is \(14\) or \(16\), in both orientations. Polarity exchanges the orientations, so each argument
+is written for a \emph{shore} \(X\), a full-dimensional polytope centred at \(0\) in a five-dimensional real
+space, with polar \(Y=X^\circ\), and applied to \(X=P\) or \(X=P^\circ\).
+
+\paragraph{Notation.} A \emph{node} of \(X\) is an antipodal pair \(\{F,-F\}\) of facets; \(F\) is \emph{full}
+if every vertex of \(X\) lies in \(F\cup(-F)\). For a facet \(F\) (a \(4\)-polytope) write \(v=f_0(F)-5\),
+\(e=f_3(F)-5\), the charge \(u=f_1(F)-2f_0(F)\), \(g=\gtor(F)\ge0\) (Theorem~\ref{thm:stress-dimension}), the
+flag defect \(z\) and the square cost \(\kappa\) (Chapters~\ref{chap:local-incidences},
+\ref{chap:local-prices}). Node sums are \(B,U,S,G\) (of \(v,u,e,g\)); \(\sigma\) counts nodes with \(v=0\) and
+\(K\) sums \(\kappa\) over the \emph{high} nodes (\(u\ge2\)). Further \(k\ge0\) is the incidence surplus
+(\(2k=f_{04}-4N+8\)), \(\tau=\gtor-5\), \(V\ge0\) the polygon defect, and \(q=(243-\sface(P))/4\); all are
+integers. We use the ledger \(x+y=240-5N-4q\), \(x\equiv n\), \(y\equiv m\pmod4\) (Lemma~\ref{lem:mod-four}),
+\(N\ge30\) (Corollary~\ref{cor:N-lower}), \(\tau(P)+\tau(Q)+V=4k+10\) with \(\tau\) even
+(Theorem~\ref{thm:coupling}), \(2S_X=x(Y)\), \(G_X=\tau(X)-k\), and the \emph{stress gap} of
+Chapter~\ref{chap:local-incidences}: \(\tau(P)=0\) forces \(\tau(Q)=10\) and \(V=0\), and \(\tau(P)=2\) forces
+\(4k+10\ge14\).
+
+\paragraph{The residual hypothesis.} On the strict branch \(\sface\le239\) alone excludes full pyramidal facets
+and full facets of type \(\Delta_3\times\Delta_1\) (each forces \(\sface\ge243\)) or \(\Delta_2\times\Delta_2\)
+(\(\sface\ge267\)), as in Theorem~\ref{thm:residual-strict}; no strict row below uses \(\mathrm{Residual}(P)\).
+The equality rows take these exclusions from the residual facts (Definition~\ref{def:residual},
+Theorem~\ref{thm:residual-eq}).
+
+\section{Fourteen vertices}
+
+\begin{lemma}[Seven-pair local gaps]\label{lem:ens-seven-pair}
+\lean{KalaiD5.CentralAt.vertexSurplus_le_charge_of_ncard_eq_fourteen_of_noFullPyramid, KalaiD5.CentralAt.vertexSurplus_add_toricG2_le_facetSurplus_of_ncard_eq_fourteen_of_noFullPyramid, KalaiD5.CentralAt.seven_section_gap_of_noFullPyramid, KalaiD5.CentralAt.vertexSurplus_add_toricG2_add_one_le_facetSurplus_of_ncard_eq_fourteen_of_noFullPyramid, KalaiD5.CentralAt.four_mul_chargeSum_sub_eq, KalaiD5.CentralAt.two_mul_facetSurplus_gap_eq, KalaiD5.CentralAt.excess_bounds_of_vertices_eq_fourteen, KalaiD5.CentralAt.excess_polar_bound_of_vertices_eq_fourteen_of_le_twenty}
+\leanok
+\uses{def:fv, def:polar, thm:coupling, prop:loc-facet-sums}
+Let \(f_0(X)=14\) with no full pyramidal facet, and \(\ell=f_4(X)\). (a) Every facet has \(5\le f_0(F)\le7\),
+with \(f_0(F)=7\) exactly at full facets, and \(v\le u\), \(v+g\le e\); a full facet has \(v+1\le u\).
+(b) A full facet with \(e=v+g\) forces \(f_0(Y)\ge22\) or a full \(\Delta_2\times\Delta_2\) facet of \(Y\).
+Hence, if \(\ell\le20\) and \(\sface(X)\le266\), every full facet has \(e\ge v+g+1\).
+(c) If \(\sface(X)\le239\), then \(3x(X)\ge150-2\ell+4k+2\tau(X)+2V\) and \(x(Y)\ge48-\ell+2\tau(X)\); if
+moreover \(\ell\le20\), then \(x(Y)\ge96-3\ell+2k+2\tau(X)\).
+\end{lemma}
+\begin{proof}\leanok
+(a) Six-vertex facets have \(u,e\ge1\), and \(e=1\) makes them pyramids with \(g=0\). A full facet has seven
+vertices and is not a pyramid, so \(u\ge3\), its ridges have at most five vertices, and the two-omission count
+gives \(v+g\le e\). (b) With representatives \(\pm w_i\) oriented into \(F\), \(Y\) is a section of
+\([-1,1]^7\) and \(F\) is dual to \(\mathbf 1\). At equality the four five-vertex ridges have omitted-pair graph
+\(P_3\sqcup K_2\sqcup K_2\) or \(P_3\sqcup P_3\sqcup K_1\). Disjoint omitted pairs span quadrilaterals at
+\(\mathbf 1\), whose opposite corners are new vertices. In the first case \(f_0(Y)\ge22\). In the second,
+\(f_0(Y)\le20\) makes all four edge directions full flips, and \(Y\) is cut out by \(t=a_1+a_2-a_3=b_1+b_2-b_3\) in suitable coordinates, with
+facet \(t=1\) a full \(\Delta_2\times\Delta_2\) (forcing \(\sface\ge267\)). (c) By (a), \(2v\le u+1\); by
+(b), \(2v+g\le e+1\) when \(\ell\le20\). Sum over the \(\ell/2\) nodes and insert the gap-sum identities
+\(4(U-B)=3x(X)+44-7N+5\ell-2\tau(X)-2V\) and \(2(S-B-G)=x(Y)-4N+8+5\ell-2\tau(X)\).
+\end{proof}
+
+\begin{lemma}[The saturated fourteen-vertex shore]\label{lem:ens-fourteen-saturated}
+\lean{KalaiD5.CentralAt.exists_isFullFacet_P0_polar_of_ncard_eq_fourteen, KalaiD5.CentralAt.false_of_ncard_eq_fourteen_of_twenty_one_le, KalaiD5.CentralAt.two_hundred_forty_seven_le_faceCount_of_isFullFacet_P0_polar, KalaiD5.CentralAt.false_of_ncard_eq_fourteen_of_faceCount_eq}
+\leanok
+\uses{lem:ens-seven-pair, def:residual}
+Let \(f_0(X)=14\), \(\sface(X)\le243\), with no full pyramidal facet. Then \(f_4(X)\le20\) and some full facet
+has \((v,u,z,e)=(2,3,4,3)\). Such a facet, being nonpyramidal, forces \(\sface(X)\ge247\). So \(\sface(X)=243\)
+is impossible.
+\end{lemma}
+\begin{proof}\leanok
+The node sums behind Lemma~\ref{lem:ens-seven-pair}(c) use only (a), (b) and \(\sface\le266\), so they hold here; keep
+their nonnegative remainders. For \(\ell\ge21\) (so
+\(\ell\ge22\), as \(\ell\) is even) they contradict the ledger. For \(\ell\le20\) they force
+\(\ell\in\{16,18\}\), \(q=0\), \(k=\tau=V=0\), and equality in the second summed gap. So every full facet has
+\(v=2\), \(e=3\), \(g=0\). If every full facet had \(u\ge4\), the first gap sum would be too large. A full facet
+with \(u=3\) has \(z=g-v+3e-u=4\). Its polar has the paired-square signature, which forces at least \(60\) edges
+and \(18\) facets.
+\end{proof}
+
+\begin{theorem}[The fourteen rows]\label{thm:row-14}
+\lean{KalaiD5.strictRow_fourteen, KalaiD5.eqRow_fourteen}
+\leanok
+\uses{def:strict-row, def:eq-row}
+For every integer \(m\), the rows \((14,m)\) and \((m,14)\) hold, both strict and at equality.
+\end{theorem}
+\begin{proof}\leanok
+\uses{lem:ens-seven-pair, lem:ens-fourteen-saturated, lem:mod-four, cor:N-lower, thm:residual-eq}
+\emph{Strict.} On the fourteen-vertex shore let \(\ell=f_4\ge16\). Then \(q\ge1\) and \(x+y=170-5\ell-4q\).
+Lemma~\ref{lem:ens-seven-pair}(c) gives \(3(x+y)\ge294-5\ell\) for \(\ell\ge21\) and \(3(x+y)\ge438-11\ell\)
+for \(\ell\le20\) (using \(k,\tau,V\ge0\)). Both contradict \(q\ge1\). \emph{Equality.} Apply
+Lemma~\ref{lem:ens-fourteen-saturated} to \(P\) for \((14,m)\) and to \(P^\circ\) for \((m,14)\). The only
+residual fact used is that no full facet is a pyramid.
+\end{proof}
+
+\section{Sixteen vertices: uniform tools}
+
+\begin{lemma}[Facets and excesses of a sixteen-vertex shore]\label{lem:ens-sixteen-excess}
+\lean{KalaiD5.CentralAt.vertexSurplus_le_or_isFullFacet_of_ncard_eq_sixteen, KalaiD5.CentralAt.three_mul_excess_sub_eq, KalaiD5.CentralAt.excess_bounds_of_vertices_eq_sixteen_of_noFullA, KalaiD5.CentralAt.excess_bounds_of_facets_eq_sixteen_of_noFullA}
+\leanok
+\uses{def:excess, thm:global-slack}
+Let \(f_0(X)=16\). Every facet has \(v\le3\), and either \(v\le2u\) and \(v\le2e\), or it is a full facet of
+type \(\Delta_3\times\Delta_1\). Hence, if \(n=16\) and \(P\) has no full \(\Delta_3\times\Delta_1\) facet, then
+\(2y\ge56-m\) and \(x\ge N-12\); dually for \(m=16\).
+\end{lemma}
+\begin{proof}\leanok
+At \(u=0\) the facet is \(\Delta_4\) or a full \(\Delta_3\times\Delta_1\) (\(\Delta_2\times\Delta_2\) has nine
+vertices). The other cases follow from the small signatures, \(g=v-3e+z+u\) and \(4g\le2u+v^2-3v\). Summing
+gives \(B\le2S\) and \(B\le G+2U\). Insert \(3(x-N+12)=2V+2(G_P+2U_P-B_P)\), \(2S_P=y\) and \(2B_P=f_{04}-5m\).
+\end{proof}
+
+\begin{theorem}[Sixteen-vertex slack and gap]\label{thm:ens-sixteen-gap}
+\lean{KalaiD5.CentralAt.toricTau_add_le_excess_sub_of_ncard_eq_sixteen, KalaiD5.CentralAt.excess_ne_thirty_two_of_ncard_eq_sixteen, KalaiD5.CentralAt.thirty_six_le_excess_of_faceCount_le}
+\leanok
+\uses{lem:ens-sixteen-excess, thm:coupling, lem:mod-four, thm:prc-sixteen, thm:prc-square-prices}
+Let \(f_0(X)=16\) with no full \(\Delta_3\times\Delta_1\) facet. Then \(3k+3\sigma+K\le3(x(X)-32)\). If moreover
+no full facet is a pyramid, then \(\tau(X)+\sigma\le x(X)-32\) and \(x(X)\ge36\). Both hypotheses hold when
+\(\sface(X)\le239\).
+\end{theorem}
+\begin{proof}\leanok
+Summing \(\kappa=3-5v+4u+2g+\omega\) gives the square-cost ledger \(\sum\kappa=W-2V+3(x-3f_0+16)-3k\) with
+\(W\le2V\). A node with \(u\le1\) has \(\kappa=3[v=0]\), which gives the first bound. Without full pyramids,
+\(\kappa\ge0\) at high nodes and \(3(\tau-k)\le K\). At \(x=32\) every node has charge \(1\) or \(4\), and the
+flag identity \(U_X+f_4(X)=35\) then fails modulo \(3\). Finally \(x\equiv0\pmod4\).
+\end{proof}
+
+\section{The balanced row (16,16)}
+
+\begin{proposition}[Incidence obstruction and joint price]\label{prop:ens-sixteen-sixteen}
+\lean{KalaiD5.CentralAt.excess_polar_le_thirty_two_of_excess_eq_thirty_six, KalaiD5.CentralAt.joint_resource, KalaiD5.CentralAt.joint_resource_sum}
+\leanok
+\uses{thm:ens-sixteen-gap, prop:loc-facet-sums}
+Let \(f_0(X)=f_4(X)=16\), with no full facet of type \(\Delta_3\times\Delta_1\) and none a pyramid. (a) If
+\(x(X)=36\), then \(x(Y)\le32\). (b) If \(f_1(X)<64\), every facet satisfies \(e+2g\le2u-v+[v=2]\), strictly if
+\(g>0\); summed, \(S+2G\le2U-2B+24\), strictly if \(G>0\).
+\end{proposition}
+\begin{proof}\leanok
+(a) Put \(d=3-v\) and \(a=3[v=0]+[u\ge2]\kappa\). Every node has \(a+3d\ge3\), while \(\sum d=4-k\) and
+\(3k+\sum a\le12\) by Theorem~\ref{thm:ens-sixteen-gap}. Hence \(k=0\) and \(a+3d=3\) at each node. Then
+\(e\le3-2d\) at each node, so \(x(Y)=2S\le2(24-8)=32\). (b) A facet with at most seven vertices has \(e\le2\) by
+ridge transport and \(g=0\) by diagonal packing. A full facet has \(u,e\ge3\). At \(e=3\) a complementary
+tetrahedral pair gives \(g=0\). At \(e\ge4\), Balinski's theorem \cite{Balinski} gives every six-vertex ridge at
+least eleven edges, and the ridge moments give the price.
+\end{proof}
+
+\begin{theorem}[The row (16,16)]\label{thm:row-16-16}
+\lean{KalaiD5.strictRow_sixteen_sixteen, KalaiD5.eqRow_sixteen_sixteen}
+\leanok
+\uses{def:strict-row, def:eq-row}
+The strict and the equality row \((16,16)\) hold.
+\end{theorem}
+\begin{proof}\leanok
+\uses{thm:ens-sixteen-gap, prop:ens-sixteen-sixteen, lem:mod-four, thm:coupling, thm:residual-eq}
+Here \(x+y=80-4q\). By Theorem~\ref{thm:ens-sixteen-gap}, \(x,y\ge36\) on both shores, and
+Proposition~\ref{prop:ens-sixteen-sixteen}(a) excludes \(x=36\) and \(y=36\). So \(x,y\ge40\) by Lemma~\ref{lem:mod-four},
+which contradicts \(q\ge1\). At equality, \(x=y=40\) and \(q=0\), so \(f_1<64\) on both shores. Summing
+Proposition~\ref{prop:ens-sixteen-sixteen}(b) over both shores, with the flag ledger, gives
+\(\tau(P)+\tau(Q)+4k\le8\), and \(\le7\) if \(G_P=\tau(P)-k>0\). The stress gap rules out \(\tau(P)=0\) and
+\(\tau(Q)=0\). If \(\tau(P)=2\) or \(\tau(Q)=2\), it forces \(k\ge1\), hence \(k=1\), \(\tau(P)=\tau(Q)=2\) and
+\(G_P>0\). Otherwise \(\tau(P),\tau(Q)\ge4\) gives \(k=0\) and \(G_P>0\). Every case contradicts the strict
+bound.
+\end{proof}
+
+\section{The row (16,18)}
+
+\begin{proposition}[An eighteen-vertex shore with sixteen facets]\label{prop:ens-eighteen-sixteen}
+\lean{KalaiD5.CentralAt.global_price_defect, KalaiD5.CentralAt.polygonDefect_add_finsum_pairLift_toricG2, KalaiD5.CentralAt.source_envelope_of_natCard_le_eight_sourcePairs, KalaiD5.CentralAt.fv_five_ne_sixteen_of_ncard_eq_eighteen, KalaiD5.CentralAt.sixteen_eighteen_profile}
+\leanok
+\uses{thm:ens-sixteen-gap, thm:coupling, lem:mod-four, def:residual}
+Let \(f_0(X)=18\), \(f_4(X)=16\). Then \(\sface(X)\le239\) is impossible. If \(\sface(X)=243\) and \(X\), \(Y\)
+satisfy the residual facts, then \(x(X)=34\), \(x(Y)=36\) and \(q=0\).
+\end{proposition}
+\begin{proof}\leanok
+By Theorem~\ref{thm:ens-sixteen-gap} at \(Y\), \(y=36+4h\) with \(h\ge0\). As \(x+y=70-4q\), \(x\le34\), so
+\(X\) is \emph{reduced} (no \(\Delta_2\times\Delta_2\) facet and none of three listed signatures) and has no
+full pyramid. Let \(A\) count nodes of type \(\Delta_3\times\Delta_1\). The global charged-facet price in defect
+form gives \(3A\ge V+G_X-8+6q+8h+\sigma\), where \(V+G_X=10+3k-\tau(Y)\) and \(\tau(Y)\le y-32\). The source
+envelope on eight nodes gives \(A\le3\), and \(V\ge12\) if \(A\ge2\). So \(A\ge2\) gives \(6q+8h\le5\), and
+\(A\le1\) gives \(6q+4h+3k\le5\). On the strict branch both contradict \(q\ge1\); at \(q=0\), the same cases
+with the stress gap force \(h=0\).
+\end{proof}
+
+\begin{theorem}[The row (16,18)]\label{thm:row-16-18}
+\lean{KalaiD5.strictRow_sixteen_eighteen, KalaiD5.strictRow_eighteen_sixteen, KalaiD5.eqRow_sixteen_eighteen, KalaiD5.CentralAt.ridge_square_price_of_fv_five_le_eighteen, KalaiD5.CentralAt.two_mul_finsum_pairLift_toricG2_le_or_of_ncard_le_eighteen, KalaiD5.CentralAt.false_of_ncard_eq_eighteen_of_fv_five_eq_sixteen_of_faceCount_eq}
+\leanok
+\uses{def:strict-row, def:eq-row}
+The strict and the equality rows \((16,18)\) and \((18,16)\) hold.
+\end{theorem}
+\begin{proof}\leanok
+\uses{prop:ens-eighteen-sixteen, thm:ens-sixteen-gap, thm:coupling, thm:residual-eq, lem:residual-not-hanner}
+Strict: apply Proposition~\ref{prop:ens-eighteen-sixteen} to \(X=P\) or \(X=P^\circ\). At equality, let \(X\) be
+the eighteen-vertex shore. Then \((x(X),x(Y))=(34,36)\), so \(f_1(Y)=58\), and \(Y\) has a full facet since it
+has at most eighteen facets. The strict ridge-square price on \(Y\) (\(S_Y-9+G_Y+1\le3\sigma+K\)), with the
+square budget of Theorem~\ref{thm:ens-sixteen-gap}, gives \(\tau(Y)\le2\). The stress gap excludes \(2\), so
+\(\tau(Y)=0\), \(\tau(X)=10\) and \(V=0\). The ledger then gives \(U_X=16\) and \(G_X=10\). As \(X\) is reduced,
+the stress-price sum for at most eighteen vertices gives \(2G_X\le U_X+2\) unless \(\tau(X)\ge12\). Both
+alternatives fail.
+
+Without the residual hypothesis, the equality case of this row contains the bipyramid over a
+four-dimensional parallelotope, which arises when the eighteen-vertex shore has a full pyramidal facet. That bipyramid is Hanner, so in the
+formalization the branch is absorbed by the residual reduction: residual shores have no full pyramidal facet.
+For \((16,18)\) the residual facts of \(X^\circ=P^{\circ\circ}\) come from Theorem~\ref{thm:residual-eq}, since
+\(P^{\circ\circ}\) is not Hanner (Lemma~\ref{lem:residual-not-hanner}).
+\end{proof}
+
+\section{Sixteen vertices and at least twenty facets}
+
+\begin{proposition}[The polar scalar cut]\label{prop:ens-polar-scalar}
+\lean{KalaiD5.CentralAt.nine_mul_excess_add_le_of_ncard_eq_sixteen, KalaiD5.CentralAt.fv_five_lt_twenty_of_ncard_eq_sixteen}
+\leanok
+\uses{lem:mod-four, thm:ens-sixteen-gap, thm:prc-ridge-square}
+If \(f_0(X)=16\), then \(24f_4(X)+9x(X)+2k+2G_Y+4G_X+24q\le824\). In particular \(\sface(X)\le239\) implies
+\(f_4(X)<20\).
+\end{proposition}
+\begin{proof}\leanok
+Facets have at most eight vertices, and the eight-vertex cap gives \(u+v+g\le3e\) facet by facet. So
+\(U+B+G\le3S\), and the sixteen-vertex flag ledger turns this into \(136-6f_4+2k+2G_Y+4G_X\le6x(Y)-3x(X)\).
+Eliminate \(x(Y)\) using \(x+y=240-5(16+f_4)-4q\). For the consequence, use \(x\ge36\) and \(q\ge1\).
+\end{proof}
+
+\begin{proposition}[The saturated sixteen--twenty shore]\label{prop:ens-sixteen-twenty}
+\lean{KalaiD5.CentralAt.sixteen_twenty_profile, KalaiD5.CentralAt.toricTau_eq_two_of_sixteen_twenty, KalaiD5.CentralAt.charge_eq_facetSurplus_of_sixteen_twenty, KalaiD5.CentralAt.sixteen_twenty_pyramids, KalaiD5.CentralAt.exists_vertex_degreeExcess_eq_two_of_sevenPyramids, KalaiD5.PolytopeSet.exists_facet_polar_toricG2_eq_of_degreeExcess_eq_two, KalaiD5.CentralAt.false_of_sixteen_twenty_saturated}
+\leanok
+\uses{prop:ens-polar-scalar, thm:ens-sixteen-gap, thm:coupling}
+No \(X\) satisfying the residual facts has sixteen vertices, twenty facets and \(\sface(X)=243\).
+\end{proposition}
+\begin{proof}\leanok
+\emph{Profile.} Theorem~\ref{thm:ens-sixteen-gap} and Proposition~\ref{prop:ens-polar-scalar} give \(x(X)=36\),
+\(x(Y)=24\), \(q=0\) and \(2k+2G_Y+4G_X\le20\). \emph{Stress and moments.} The square budget gives
+\(\tau(X)=2\), \(k\ge1\) and at most two high nodes. No ridge \(R\) has \(f_2(R)>f_0(R)\): such a ridge would
+lie in two high nodes, use up the budget \(\sum(2e-v-g)=4\), and leave a seven-vertex endpoint that cannot carry
+it. The ridge moment \(2u-v-e-g=\sum_R(f_2(R)-f_0(R))\) then gives \(u\le e\), and the ledger gives \(k=2\) and
+\(u=e\) at every facet. \emph{Pyramids.} Hence \(G_X=G_Y=0\), so \(g=0\) on all facets of \(X\) and \(Y\). No
+node has \(e\ge3\), and every facet of \(X\) is a seven-vertex pyramid with \(u\in\{1,2\}\). \emph{Apex.} There
+are ten six-vertex bases. By the middle-stress bound at \(\tau=2\), every square lies in exactly two of them.
+Crossing squares from a facet with \(u=1\) propagates its apex \(w\) to every base. So \(w\) is the apex of
+every facet through it, with \(\alpha_w=2\) there. \emph{Contradiction.} The polar facet \(\{w\}^\diamond\) of
+\(Y\) has \(g=3(v-e)+10\equiv1\pmod3\), so \(g\ne0\).
+\end{proof}
+
+\begin{theorem}[The row (16,20)]\label{thm:row-16-20}
+\lean{KalaiD5.strictRow_sixteen_twenty, KalaiD5.strictRow_twenty_sixteen, KalaiD5.eqRow_sixteen_twenty}
+\leanok
+\uses{def:strict-row, def:eq-row}
+The strict and the equality rows \((16,20)\) and \((20,16)\) hold.
+\end{theorem}
+\begin{proof}\leanok
+\uses{prop:ens-polar-scalar, prop:ens-sixteen-twenty, thm:residual-eq}
+For the strict rows, Proposition~\ref{prop:ens-polar-scalar} gives \(f_4<20\) on the sixteen-vertex shore
+\(X=P\) (or \(X=P^\circ\) for \((20,16)\)). For the equality rows, apply
+Proposition~\ref{prop:ens-sixteen-twenty} to \(P\), or to \(P^\circ\), with the residual facts of that shore.
+\end{proof}
+
+\begin{theorem}[The row (16,22)]\label{thm:row-16-22}
+\lean{KalaiD5.strictRow_sixteen_twentyTwo, KalaiD5.strictRow_twentyTwo_sixteen, KalaiD5.eqRow_sixteen_twentyTwo, KalaiD5.eqRow_twentyTwo_sixteen}
+\leanok
+\uses{def:strict-row, def:eq-row}
+The strict and the equality rows \((16,22)\) and \((22,16)\) hold.
+\end{theorem}
+\begin{proof}\leanok
+\uses{lem:ens-sixteen-excess, thm:ens-sixteen-gap, lem:mod-four, thm:residual-eq}
+Take \(n=16\); the other orientation is polar. Here \(x+y=50-4q\), and Lemma~\ref{lem:ens-sixteen-excess} gives
+\(y\ge17\). On the strict branch, \(x\ge32\) (Theorem~\ref{thm:ens-sixteen-gap}), so \(x+y\ge49>46\). At
+equality the residual facts give \(x\ge36\), so \(x+y\ge53>50\).
+\end{proof}
+
+\begin{theorem}[The rows (16,24) and (16,26)]\label{thm:row-16-24}
+\lean{KalaiD5.strictRow_sixteen_twentyFour, KalaiD5.strictRow_twentyFour_sixteen, KalaiD5.eqRow_sixteen_twentyFour_twentySix, KalaiD5.eqRow_twentyFour_twentySix_sixteen, KalaiD5.Residual.dual_noFullA}
+\leanok
+\uses{def:strict-row, def:eq-row}
+The strict rows \((16,24)\), \((24,16)\) and the equality rows \((16,24)\), \((24,16)\), \((16,26)\),
+\((26,16)\) hold.
+\end{theorem}
+\begin{proof}\leanok
+\uses{lem:ens-sixteen-excess, lem:mod-four, thm:residual-strict, thm:residual-eq}
+Take \(n=16\); the other orientation is polar. A full \(\Delta_3\times\Delta_1\) facet is excluded by
+\(\sface\le239\) or by the residual facts, so Lemma~\ref{lem:ens-sixteen-excess} gives \(2y\ge56-m\) and \(x\ge
+N-12\). At \(m=24\), \(x+y\ge28+16=44>40-4q\). At \(m=26\) and \(q=0\), \(x+y\ge30+15>30\).
+\end{proof}

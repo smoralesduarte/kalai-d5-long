@@ -1,0 +1,157 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# formalization.yaml v0.4.
+version: "v0.4"
+
+project:
+  name: "Kalai's 3^d conjecture in dimension five: long proof"
+  description: >-
+    In 1989 Kalai conjectured that every centrally symmetric d-dimensional convex polytope has at
+    least 3^d nonempty faces. The conjecture was known for d ≤ 4 and for simplicial polytopes, and
+    equality is expected exactly for the Hanner polytopes, which are obtained from the segment [-1,
+    1] by repeatedly taking Cartesian products, free sums, and images under invertible linear maps.
+    We prove the conjecture for d = 5: every centrally symmetric five-dimensional polytope has at
+    least 243 nonempty faces, with equality precisely for the Hanner polytopes. This repository is
+    the first of our two Lean formalizations of this theorem. It formalizes a long proof, of more
+    than a hundred pages, found by an AI harness.
+  authors:
+    - "Jesús A. De Loera"
+    - "Ethan Fang"
+    - "Shengtao Guo"
+    - "Junwei Lu"
+    - "Santiago Morales"
+    - "Yuan Yao"
+    - "Hailun Zheng"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Santiago Morales"
+
+classification:
+  arxiv: ["math.CO", "math.MG"]
+  # 52B05 combinatorial properties of polytopes (f-vectors); 52B11 n-dimensional polytopes;
+  # 52B12 special polytopes; 68V15 theorem proving (formal verification).
+  msc2020: ["52B05", "52B11", "52B12", "68V15"]
+
+sources:
+  - title: "Kalai's 3^d conjecture in dimension five: the proof found by an AI harness"
+    type: "original-proof"
+    relationship: "other"
+    note: >-
+      Found by an AI harness; more than a hundred pages long. It is not published elsewhere.
+  - title: "A Short Certified Proof of Kalai's 3^d Conjecture in Dimension Five"
+    type: "manuscript"
+    authors:
+      - "Jesús A. De Loera"
+      - "Ethan Fang"
+      - "Shengtao Guo"
+      - "Junwei Lu"
+      - "Santiago Morales"
+      - "Yuan Yao"
+      - "Hailun Zheng"
+    relationship: "background"
+    note: >-
+      Our paper. It gives a short, human readable proof and describes both formalizations.
+    author_endorsement: "participated"
+  - title: "The number of faces of centrally-symmetric polytopes"
+    type: "article"
+    authors:
+      - "Gil Kalai"
+    location: "Graphs and Combinatorics 5 (1989), 389-391"
+    id: "doi:10.1007/bf01788696"
+    relationship: "background"
+    note: "States the conjecture."
+  - title: "On Kalai's conjectures concerning centrally symmetric polytopes"
+    type: "article"
+    authors:
+      - "Raman Sanyal"
+      - "Axel Werner"
+      - "Günter M. Ziegler"
+    location: "Discrete & Computational Geometry 41 (2009), 183-198"
+    id: "doi:10.1007/s00454-008-9104-8"
+    relationship: "background"
+    note: "Proves the conjecture in dimensions at most four."
+  - title: "On the number of faces of centrally-symmetric simplicial polytopes"
+    type: "article"
+    authors:
+      - "Richard P. Stanley"
+    location: "Graphs and Combinatorics 3 (1987), 55-66"
+    id: "doi:10.1007/bf01788529"
+    relationship: "background"
+    note: "Proves the bound for simplicial polytopes."
+  - title: "On the graph structure of convex polyhedra in n-space"
+    type: "article"
+    authors:
+      - "Michel L. Balinski"
+    location: "Pacific Journal of Mathematics 11 (1961), 431-434"
+    id: "doi:10.2140/pjm.1961.11.431"
+    relationship: "background"
+    note: "The graph of a d-polytope is d-connected. The library proves the case it needs."
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Both the bound and the equality case are proved. The library also proves the conjecture in
+    dimensions at most four.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+  main_results:
+    - "KalaiD5.kalai_d5_bound"
+    - "KalaiD5.kalai_d5_equality"
+    - "KalaiD5.kalai_d5_equality_std"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.5", "GPT-6 Astra"]
+      framework: "Claude Code"
+      tool_setup: >-
+        AI agents in a loop: some write proofs, and Lean and other agents check them. A change is
+        kept only if Lean's kernel checks it, it uses only the three standard axioms of Lean, and
+        earlier statements are unchanged.
+      cost:
+        wall_time: "Three weeks."
+        spend_usd: "A single seat of the Claude team plan for scientists."
+        hardware: "One local computer."
+      prompting_notes: >-
+        We planned the work with GPT-6 Astra and steered the loop by sending notes to the planner.
+        Most design decisions were made here, and the second formalization reused the library built
+        here.
+  spend_usd: "Less than 15 US dollars for both formalizations together, on a single seat of the Claude team plan for scientists."
+  notes: >-
+    AI agents wrote the Lean proof while we supervised them. This first formalization took three
+    weeks and 530 tasks.
+
+fidelity:
+  divergences: >-
+    None known. A face is a convex extreme subset, which for polytopes is a usual face. The face
+    count includes the polytope itself and excludes the empty face.
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: >-
+    We wrote the definitions and statements in Challenge.lean (191 lines). The comparator checked
+    the proofs with Lean's kernel and two independent kernels, nanoda and con-ron. Critic agents
+    reviewed every change.
+
+alignment:
+  namespace: "KalaiD5"
+  statements:
+    - source: "Main theorem, lower bound"
+      lean: "KalaiD5.kalai_d5_bound"
+      module: "KalaiD5.Targets"
+      status: "proved"
+      note: "If P is the convex hull of a finite set in ℝ⁵, is five-dimensional, and is centrally symmetric about c, then s(P) ≥ 243."
+    - source: "Main theorem, equality case"
+      lean: "KalaiD5.kalai_d5_equality"
+      module: "KalaiD5.Targets"
+      status: "proved"
+      note: "s(P) = 243 if and only if P − c is a Hanner polytope, defined without coordinates by products and free sums in complementary subspaces."
+    - source: "Main theorem, equality case in standard form"
+      lean: "KalaiD5.kalai_d5_equality_std"
+      module: "KalaiD5.Targets"
+      status: "proved"
+      note: "s(P) = 243 if and only if P − c is the image of a Hanner polytope in coordinates under an invertible linear map."
+
+acknowledgements: "Built on Mathlib."

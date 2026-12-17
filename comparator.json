@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "KalaiD5.polytopeSet_cube3",
+    "KalaiD5.fullDim_cube3",
+    "KalaiD5.centralAt_cube3",
+    "KalaiD5.faceCount_cube3",
+    "KalaiD5.kalai_d5_bound",
+    "KalaiD5.kalai_d5_equality",
+    "KalaiD5.kalai_d5_equality_std",
+    "KalaiD5.exists_polytope_faceCount_eq_two_hundred_forty_three"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}

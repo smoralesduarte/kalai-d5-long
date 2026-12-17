@@ -1,0 +1,212 @@
+\chapter{Local tools: intervals, signatures, stress and central incidences}\label{chap:local-incidences}
+
+The endpoint arguments study one facet at a time and how it meets the rest of $P$ or $Q=P^\circ$.
+A \emph{four-polytope} is a polytope in a real vector space with four-dimensional affine hull; no
+ambient polytope is assumed unless stated. Faces are geometric (Definition~\ref{def:face}), $f_i$
+counts $i$-faces, $f_{ij}$ incident pairs of an $i$-face and a $j$-face, and all counts are integers.
+
+\section{Signatures and incidence labels of four-polytopes}
+
+\begin{definition}[Signature and labels]\label{def:loc-signature}
+\lean{KalaiD5.vertexSurplus, KalaiD5.charge, KalaiD5.flagDefect, KalaiD5.facetSurplus, KalaiD5.twoFaceExcess, KalaiD5.degreeExcess, KalaiD5.facetExcess, KalaiD5.edgeDefect}\leanok \uses{def:face, def:rank}
+For a polytope $X$ of dimension $d$ let $\Delta_2(X)=\sum_C(f_0(C)-3)$ over its $2$-faces and
+$\gtor(X)=f_1+\Delta_2(X)-df_0+\binom{d+1}2$. The \emph{signature} of a four-polytope $F$ is
+$(v,u,z,e,g)=(f_0-5,\ f_1-2f_0,\ f_{03}-2f_0-f_1,\ f_3-5,\ \gtor(F))$; $u$ is the \emph{charge},
+$z$ the \emph{flag defect}, $g$ the \emph{toric stress}. For a vertex $w$ and an edge $K$ put
+$\alpha_w=\deg w-4$, $\beta_w=\#\{\text{facets}\ni w\}-4$, $\delta_K=\#\{\text{facets}\supseteq
+K\}-3$; $w$ is \emph{simple} if $\alpha_w=0$. For a ridge $R$ put $\epsilon_R=2f_1(R)-3f_0(R)$.
+\end{definition}
+\begin{lemma}[Local identities and bounds]\label{lem:loc-identities}
+\lean{KalaiD5.PolytopeSet.toricG2_eq_of_finrank_eq_four, KalaiD5.PolytopeSet.toricG2_eq_flag_of_finrank_eq_four, KalaiD5.PolytopeSet.toricG2_pos_of_three_dvd, KalaiD5.PolytopeSet.flagDefect_eq_twoFaceExcess_polar_sub, KalaiD5.PolytopeSet.charge_polar_sub, KalaiD5.PolytopeSet.two_mul_facetExcess_sub_degreeExcess, KalaiD5.PolytopeSet.sum_facetExcess, KalaiD5.PolytopeSet.flagDefect_le_three_mul_charge, KalaiD5.PolytopeSet.four_mul_toricG2_le_of_finrank_eq_four, KalaiD5.PolytopeSet.toricG2_le_of_finrank_eq_four, KalaiD5.PolytopeSet.facetExcess_le_charge, KalaiD5.PolytopeSet.facetExcess_eq_facetSurplus_iff}\leanok \uses{def:loc-signature, thm:stress-dimension, def:polar}
+For a four-polytope $F$: $v,u,z,e,g\ge0$, $\Delta_2(F)=3v-3e+z$, $g=v-3e+z+u=f_{03}-3f_0-3f_3+10$;
+if all facets have a multiple of three vertices, $g\equiv1\pmod3$. Polar to an interior point,
+$z=\Delta_2(F^\circ)$ and $(v,u,z,e,g)_{F^\circ}=(e,u+v-e,z+3(v-e),v,g)_F$. The labels satisfy
+$0\le\delta_K\le\alpha_w$ ($w\in K$), $2\beta_w-\alpha_w=\sum_{K\ni w}\delta_K$,
+$\sum\alpha_w=2u$, $\sum\beta_w=u+z$, $\sum\delta_K=z$, $\sum_R\epsilon_R=3u-z$, and
+\[
+ z\le3u,\qquad 4g\le2u+v^2-3v,\qquad 3e+g\le v+4u,\qquad \beta_w\le\min(u,e),
+\]
+with $\beta_w=e$ exactly at a pyramid apex; a pyramid has $g=0$.
+\end{lemma}
+\begin{proof}\leanok
+Euler gives $f_2=f_1-f_0+f_3$, $f_{13}=f_{02}$; $g\ge0$ is Theorem~\ref{thm:stress-dimension}. The
+labels are excesses in the vertex figure $F/w$; a nonedge is a diagonal of at most one polygon;
+and $2\beta_w-\alpha_w=\sum_{K\ni w}\delta_K\le\sum_{x\ne w}\alpha_x$.
+\end{proof}
+\begin{theorem}[Relative slack of a ridge]\label{thm:loc-relative-slack}
+\lean{KalaiD5.exteriorCycleRank, KalaiD5.PolytopeSet.relative_ridge_slack_eq, KalaiD5.PolytopeSet.three_mul_ridgeMoment_le, KalaiD5.PolytopeSet.max_ridgeMoment_le_min_capacity}\leanok \uses{lem:loc-identities}
+Let $R$ be a ridge of a four-polytope $F$; let $z_{\mathrm{in}},z_{\mathrm{out}}$ sum $\delta_K$ over edges
+inside $R$, resp.\ disjoint from $R$, and for $w\in R$ let $\eta_{wR}\ge0$ be the cycle rank of
+the graph of $F/w$ induced outside the polygon $R/w$. Then
+\[
+ 3u+z-3\epsilon_R=4z_{\mathrm{in}}+2z_{\mathrm{out}}+\sum_{w\notin R}(2\alpha_w-\beta_w)
+   +3\sum_{w\in R}\eta_{wR}\ \ge0 ,
+\]
+so $\epsilon_R\le u+\lfloor z/3\rfloor$. For a common ridge $T$ of facets $F,G$ of a five-polytope,
+$\max(\epsilon_T,f_2(T)-4)\le\min(C_F,C_G)$ with $C_J=\max(u_J+\lfloor z_J/3\rfloor,v_J-1)$.
+\end{theorem}
+\begin{proof}\leanok
+For $w\in R$, Euler on $F/w$ with the cycle $R/w$ and the (connected) graph outside it gives a
+boundary balance; sum it over $w\in R$ and the corner identity over $w\notin R$. If
+$f_2(T)-4>\epsilon_T$ then $f_2(T)<f_0(T)<f_0(F)$.
+\end{proof}
+
+Let $d(F)$ be the number of unordered pairs of disjoint facets. Counting vertex pairs of $F^\circ$
+in no common proper face by Euler's relation on intervals gives an exact formula for $d(F)$.
+
+\begin{theorem}[Exact packing]\label{thm:loc-packing}
+\lean{KalaiD5.disjointFacetPairs, KalaiD5.PolytopeSet.packing_exact, KalaiD5.PolytopeSet.packing_remainder_charge, KalaiD5.PolytopeSet.disjointFacetPairs_add_le_max, KalaiD5.PolytopeSet.packing_charge_eq_iff}\leanok \uses{lem:loc-identities}
+Every four-polytope satisfies $e(e+1)-2g-2u-2d(F)=\sum_w\beta_w(\beta_w-1)-\sum_K\delta_K(\delta_K-1)$ and
+\[
+ 4\Bigl\{\tbinom{e+1}2-g-u-d(F)\Bigr\}
+ =\sum_w\bigl\{(\alpha_w-\beta_w)(\alpha_w-\beta_w-1)+\beta_w(\beta_w-1)\bigr\}
+  +\sum_K\delta_K\Bigl(\sum_{x\in K}\alpha_x-2\delta_K\Bigr).
+\]
+Hence $d(F)+g+\max(u,z)\le\binom{e+1}2$; equality $d(F)+g+u=\binom{e+1}2$ holds iff every label
+$(\alpha_w,\beta_w)$ is $(0,0)$, $(1,1)$ or $(2,1)$.
+\end{theorem}
+\begin{proof}\leanok
+Substitute $g=v-3e+u+z$ and the label sums; vertex terms are $\ge0$ by integrality, edge terms by
+$\delta_K\le\alpha_x$. The defect form adds $4(u-z)$; there $(\alpha-\beta)^2+\beta^2+3\alpha-4\beta\ge0$.
+\end{proof}
+\begin{theorem}[Stress and resource prices]\label{thm:loc-prices}
+\lean{KalaiD5.PolytopeSet.resource_price_of_nine, KalaiD5.PolytopeSet.two_mul_toricG2_le_flagDefect_of_eight, KalaiD5.PolytopeSet.toricG2_le_charge_sub_one_of_nine, KalaiD5.PolytopeSet.four_mul_toricG2_le_of_nine, KalaiD5.PolytopeSet.toricG2_le_one_of_charge_le_two}\leanok \uses{thm:loc-packing}
+Let $F$ be a four-polytope. If $f_0\le9$, then $g\le z$ (equivalently $u+v\le3e$) unless the
+signature is $(4,0,0,1,1)$, where $F$ is of type $\Delta_2\times\Delta_2$, or $(4,9,0,4,1)$;
+moreover $4g\le3u$ unless $F$ is of type $\Delta_2\times\Delta_2$, and $g\le u-1$ if $u>0$. If
+$f_0\le8$, then $2g\le z$. If $f_0\le10$ and $u\le2$, then $g\le1$.
+\end{theorem}
+\begin{proof}\leanok
+Packing on $F$ and on $F^\circ$ gives $g+u\le\binom{e+1}2$ and $g+u+v-e\le\binom{v+1}2$; with
+$z\le3u$ and $3g\le v+e(e-2)$ a finite integer check over $v\le5$ remains.
+\end{proof}
+\begin{theorem}[The charge-two cut]\label{thm:loc-charge-two}
+\lean{KalaiD5.PolytopeSet.flagDefect_le_three_or_of_charge_eq_two, KalaiD5.PolytopeSet.inter_cut_of_flagDefect_eq_six, KalaiD5.PolytopeSet.charge_cut_of_flagDefect_eq_six, KalaiD5.PolytopeSet.toricG2_eq_cut_add, KalaiD5.PolytopeSet.signature_of_nine_of_flagDefect_eq_six, KalaiD5.PolytopeSet.exists_isStacking_typeA_of_nine}\leanok \uses{lem:loc-identities}
+Let $F$ be a four-polytope with $u=2$. Then $z\le3$ or $z=6$. If $z=6$, exactly four vertices
+are nonsimple, a hyperplane through them cuts $F$ into two simple four-polytopes meeting in their
+convex hull, a tetrahedron, and $g(F)=g(F_1)+g(F_2)$. If also $f_0=9$, then $F$ has signature
+$(4,2,6,4,0)$ and is a vertex stacked on a facet of $\Delta_3\times\Delta_1$.
+\end{theorem}
+\begin{proof}\leanok
+$z\le\sum_{x<y}\min(\alpha_x,\alpha_y)<4$ unless four vertices have $\alpha=1$; then their figures
+are square pyramids or bipyramids and $z=6$ forces defect graph $K_4$. The four vertices span an
+interior tetrahedral section; the cut splits each bipyramid figure along its equator.
+\end{proof}
+
+\section{Small four-polytopes and prism incidences}
+
+\begin{proposition}[Small pieces and prism packets]\label{prop:loc-small}
+\lean{KalaiD5.PolytopeSet.exists_combEquiv_pyrModel_of_natCard_facets, KalaiD5.PolytopeSet.combEquiv_of_charge_eq_zero, KalaiD5.PolytopeSet.combEquiv_of_charge_eq_one, KalaiD5.PolytopeSet.natCard_prisms_add_natCard_capped_le, KalaiD5.PolytopeSet.signature_of_prismPacket, KalaiD5.PolytopeSet.exists_isStacking_of_prismPacket}\leanok \uses{lem:loc-identities}
+(a) A $d$-polytope with $d+2$ facets is combinatorially an $h$-fold pyramid over
+$\Delta_p\times\Delta_q$, $p,q\ge1$, $p+q+h=d$. (b) A four-polytope with $u=0$, $f_0\le10$ is a
+simplex, $\mathrm A=\Delta_3\times\Delta_1$ or $\mathrm D=\Delta_2\times\Delta_2$; with $u=1$,
+$f_0\le8$ it is $\operatorname{pyr}^2(\Delta_1\times\Delta_1)$ or
+$\mathrm L=\operatorname{pyr}(\Delta_2\times\Delta_1)$. (c) Let $f_0\le9$ and $R$ a facet of
+type $\Delta_2\times\Delta_1$. If $j\ge1$ squares of $R$ lie in five-vertex facets, $F$ has at
+most $4-j$ prism facets. If all three do and $u\le3$, the signature is $(2,1,0,1,0)$ (type
+$\mathrm L$) or $(3,3,6,4,0)$, and then $F$ is a vertex stacked on a facet of type $\mathrm L$.
+\end{proposition}
+\begin{proof}\leanok
+(a) Without apices all vertices are simple; pairs omitted by facets of the dual form a complete
+bipartite graph. (b) $3e\le v+u+z\le5$, so (a) applies. (c) Another prism meets $R$ in an uncapped
+square; in a packet the apices coincide by $f_1\le2f_0+3$, and an extra vertex unstacks.
+\end{proof}
+
+\section{Facets inside a centrally symmetric polytope}
+
+\begin{lemma}[Ridge transport]\label{lem:loc-transport}
+\lean{KalaiD5.CentralAt.existsUnique_ridge_neighbour, KalaiD5.CentralAt.ridge_neighbour_ne_neg, KalaiD5.CentralAt.ridge_neighbour_ne, KalaiD5.CentralAt.two_mul_card_add_one_le_natCard_facets}\leanok \uses{def:polytope, def:face}
+Let $Q$ be full-dimensional, centrally symmetric and centred at $0$, of dimension $d\ge2$. A ridge
+$R$ of a facet $F$ lies in exactly one other facet $G$, and $G\ne-F$. If $R\ne R'$ are meeting
+ridges of $F$ with other facets $G,G'$, then $G\notin\{G',-G'\}$. Hence $k$ pairwise intersecting
+ridges of $F$ force $f_{d-1}(Q)\ge2(k+1)$.
+\end{lemma}
+\begin{proof}\leanok
+$G=G'$ gives $R=F\cap G=R'$; $G=-G'$ puts a point and its antipode, hence $0$, in a proper face.
+\end{proof}
+\begin{proposition}[Facet sums and the stress gap]\label{prop:loc-facet-sums}
+\lean{KalaiD5.PolytopeSet.finsum_twoFaceExcess_facets, KalaiD5.CentralAt.two_mul_finsum_toricG2_facets, KalaiD5.CentralAt.exists_finsum_toricG2_facets_eq_two_mul, KalaiD5.CentralAt.two_mul_polygonDefect_le, KalaiD5.CentralAt.ten_le_coupling_sum, KalaiD5.CentralAt.toricTau_polar_eq_ten_of_toricTau_eq_zero, KalaiD5.PolytopeSet.not_forall_combEquiv_prism, KalaiD5.CentralAt.not_forall_combEquiv_simplex_or_prism}\leanok \uses{thm:coupling, lem:loc-identities, thm:loc-stress}
+For a five-polytope, $\sum_F\Delta_2(F)=3\Delta_2(P)+V$ with $V=\sum_C(f_0(C)-3)(\varphi(C)-3)$,
+$\varphi(C)$ the number of facets through the $2$-face $C$. If $P$ is full-dimensional, centrally
+symmetric, centred at $0$, and $T=V+\tau(P)+\tau(Q)$ as in
+Theorem~\ref{thm:coupling}, then $2\sum_{F\prec P}g_F=10+4\tau(P)-T$ and dually; both sums are
+even and nonnegative, $2V\le T+10$, $T\ge10$, and $\tau(P)=0$ forces $\tau(Q)=10$, $V=0$. No such
+$P$ has every facet of $P$ and of $Q$ a simplex or of type $\mathrm A$; without symmetry, no
+five-polytope with $0$ interior has all facets of $P$ and $P^\circ$ of type $\mathrm A$.
+\end{proposition}
+\begin{proof}\leanok
+Sum $g_F=f_{03}(F)-3f_0(F)-3f_3(F)+10$ and use coupling. For the gap,
+Theorem~\ref{thm:loc-stress} kills all facet stresses and $V$ when $\tau(P)=0$, allows one unit
+pair when $\tau(P)=2$, and $T\equiv2\pmod4$. For type $\mathrm A$ alone, each triangle lies in an
+even number $\ge4$ of facets, so $8n\ge4(2n+8)$; with simplices, $3(\sigma+\sigma^\circ)=16-4\tau$.
+\end{proof}
+\begin{theorem}[Stress localization]\label{thm:loc-stress}
+\lean{KalaiD5.PolytopeSet.finrank_stressSpace_add_mul_le_finrank_negStressSpace, KalaiD5.PolytopeSet.toricG2_add_toricG2_le, KalaiD5.PolytopeSet.two_mul_toricG2_add_toricG2_le_toricTau, KalaiD5.PolytopeSet.two_mul_mul_le_toricTau, KalaiD5.PolytopeSet.two_mul_mul_le_toricTau_polar}\leanok \uses{thm:stress-dimension}
+Let $P$ be centrally symmetric and centred at $0$, of dimension $d$, polygons triangulated in
+antipodal pairs, and $a_d(P)=\dim\mathcal S^-(P)=\frac12(\gtor(P)-\binom d2+d)$ the antisymmetric
+stress dimension (Theorem~\ref{thm:stress-dimension}). (i) If $3\le d\le5$ and $F,G$ are facets
+with $G\notin\{F,-F\}$, then $g_F+g_G\le a_d(P)$; for $d=5$, $2(g_F+g_G)\le\tau(P)$. (ii) If $P$
+is full-dimensional, $d\ge4$, and a nonempty proper $r$-face $A$ lies in $q$ faces of dimension
+$r+1$, then $\dim\mathcal S(A)+(f_0(A)-r-1)(q-d+r)\le a_d(P)$. (iii) If $P$ is full-dimensional
+and $d=5$, a polygon $C$ in $q$ three-faces has $2(f_0(C)-3)(q-3)\le\min(\tau(P),\tau(Q))$.
+\end{theorem}
+\begin{proof}\leanok
+Signed extension ($\omega$ on $F$, $-\omega$ on $-F$) injects $\mathcal S(F)$ into $\mathcal S^-(P)$; a
+stress common to two pairs lives on four vertex-disjoint signed intersections with isostatic
+skeleta. For (ii), bar exchanges in the covers of $A$ install cone bars from exterior vertices
+without changing the rowspace, giving the cone stresses; (iii) is (ii) at $r=2$ on $P$ and $Q$.
+\end{proof}
+\begin{corollary}[Central-incidence concentration]\label{cor:loc-core}
+\lean{KalaiD5.PolytopeSet.two_mul_sum_charge_le, KalaiD5.PolytopeSet.two_mul_charge_le_finsum_charge_polar, KalaiD5.PolytopeSet.finsum_charge_gap}\leanok \uses{lem:loc-identities, def:polar}
+Let $P$ be a five-polytope with $0$ interior, $R=\sum_Fu_F$ over the facets of $P$, $S=\sum_Gu_G$
+over those of $Q$. For any $p$ facets $F_1,\dots,F_p$ of $P$,
+$2\sum_iu_{F_i}\le\sum_G\min(p\,u_G,\,u_G+z_G)$. Thus $2u_F\le S$, $2u_G\le R$, and either
+$R=S=0$ or $R,S\ge2$.
+\end{corollary}
+\begin{proof}\leanok
+For $w\in F$, polarity gives $\alpha_w(F)=\beta_{F^*}(w^*)$. The selected facets give distinct
+vertices of $G$, with $\beta\le u_G$ each and $\sum\beta=u_G+z_G$; and $\sum_w\alpha_w=2u_F$.
+\end{proof}
+
+\section{Full facets and strict antipodality}
+
+\begin{definition}[Strict antipodality]\label{def:loc-full}
+\lean{KalaiD5.IsStrictlyAntipodal}\leanok \uses{def:face, def:full-facet}
+Distinct vertices $a,b$ of a polytope $F$ are \emph{strictly antipodal} in $F$ if a linear
+functional attains its maximum on $F$ only at $a$ and its minimum only at $b$; $a(F)$ counts
+unordered such pairs. (Full facets, which contain one vertex of every antipodal pair, are those
+of Definition~\ref{def:full-facet}.)
+\end{definition}
+
+For a full facet, $f_1(P)=2f_1(F)+2a(F)$ via the difference body $F-F$ (compare Proposition~\ref{prop:rec-facet-81}). The
+dependency body computes $a(F)$; with circuit arguments it bounds $a(F)$, $a(F^\circ)$ for
+simplices stacked on pyramids over prisms, as used in recognition.
+
+\begin{lemma}[Positive dependencies]\label{lem:loc-dependency}
+\lean{KalaiD5.depBody, KalaiD5.PolytopeSet.minimal_isPosCircuit_depCoord_iff, KalaiD5.PolytopeSet.isStrictlyAntipodal_iff_exists_mem_depBody, KalaiD5.PolytopeSet.isStrictlyAntipodal_of_forall_mem_or_mem, KalaiD5.PolytopeSet.natCard_isStrictlyAntipodal_eq_finsum_depBodyFace}\leanok \uses{def:loc-full}
+Let $F$ be a polytope with $0$ interior, facets $F_i$ with normals $\nu_i$ of support value one,
+$K=\{\lambda\ge0:\sum\lambda_i\nu_i=0,\ \sum\lambda_i=1\}$, and $Z_v=\{i:v\notin F_i\}$. The
+minimal positive circuits of the coordinate functionals on the direction space of $K$ are exactly
+the sets $Z_v$. Distinct vertices $v,w$ are strictly antipodal iff some $\lambda\in K$ has exact
+zero set $Z_v\cap Z_w$ (e.g.\ if every facet contains $v$ or $w$). Hence $2a(F)$ is the sum,
+over nonempty faces $L\le K$, of the number of ordered vertex pairs with $Z_v\cap Z_w$ equal to
+the zero set of $L$.
+\end{lemma}
+\begin{proof}\leanok
+Normal-cone interiors are positive combinations of incident normals; splitting a dependency with
+the given zero set between the cones at $v$ and $w$ yields opposite exposing functionals, and
+conversely. Each point of $K$ lies in the relative interior of exactly one face.
+\end{proof}
+\begin{theorem}[Two full facets]\label{thm:loc-two-full}
+\lean{KalaiD5.CentralAt.natCard_edges_of_isFullFacet_of_isFullFacet, KalaiD5.CentralAt.forty_six_add_two_mul_le_fv_two_of_isFullFacet_of_isFullFacet}\leanok \uses{def:loc-full, def:loc-signature}
+Let $Q$ be full-dimensional, centrally symmetric, centred at $0$, of dimension at least two, with
+distinct nonopposite full facets $F,G$; let $R=F\cap G$, $T=F\cap(-G)$,
+$D=\conv((R-R)\cup(T-T))$ and $\iota$ the number of antipodal pairs of vertices of $D$ outside
+$(R-R)\cap(T-T)$. Then $f_1(Q)=2\bigl(f_1(F)+f_1(G)-f_1(R)-f_1(T)+\iota\bigr)$. If $\dim Q=5$,
+$f_0(Q)=16$ and $R$ is a ridge with $6$ vertices and $11$ edges, then $f_1(Q)\ge46+2(u_F+u_G)$.
+\end{theorem}
+\begin{proof}\leanok
+Mixed strict pairs of $F$ are the edges of $G$ between $R$ and $-T$; internal ones are vertices of
+$D$ not in both difference bodies. In the corollary $T$ is a segment; $\iota\le2$ would make
+$D=R-R$ a six-vertex Hanner polytope, so $R$ centrally symmetric and $f_1(R)\ne11$ even.
+\end{proof}

@@ -1,0 +1,222 @@
+\chapter{Architecture of the proof}
+\label{chap:architecture}
+
+This chapter states the reduction of the main theorems to finitely many \emph{row statements},
+one for each admissible pair \((n,m)=(f_0(P),f_4(P))\), and proves the two assembly theorems.
+The rows themselves are proved in Chapters~\ref{chap:endpoints-small}
+and~\ref{chap:endpoints-large}, using the tools of the intermediate chapters.
+
+Throughout, \(V\) is a five-dimensional real vector space and \(P\subseteq V\) is a
+full-dimensional polytope centrally symmetric about \(0\); its polar \(Q=P^\circ\) is a polytope
+of the same kind in \(V^*\). The main theorems are reduced to this situation by translating the
+centre to the origin, which preserves the face count (Lemmas~\ref{lem:centre}
+and~\ref{lem:affine-invariance}).
+
+\section{The residual regime}
+
+The recognition results of Chapter~\ref{chap:recognition} settle every configuration in which
+\(P\) or \(Q\) has a recognizable lower-dimensional structure. What is left is described by the
+following geometric conditions on a shore \(X\in\{P,Q\}\). A \emph{full facet} of \(X\) is a
+facet \(F\) such that every vertex of \(X\) lies in \(F\) or in \(-F\); equivalently \(F\) contains
+exactly one vertex of each antipodal pair.
+
+\begin{definition}[Full facets]
+\label{def:full-facet}
+\lean{KalaiD5.IsFullFacet}
+\leanok
+\uses{def:rank}
+A face \(F\) of \(X\subseteq V\) is a \emph{full facet} if it has rank \(\dim V\) and every
+extreme point of \(X\) lies in \(F\cup(-F)\).
+\end{definition}
+
+\begin{definition}[Residual sides and the residual regime]
+\label{def:residual}
+\lean{KalaiD5.NoSegmentFactor, KalaiD5.ResidualSide, KalaiD5.Residual}
+\leanok
+\uses{def:fv, def:excess, def:full-facet, def:polar}
+A polytope \(X\) in a five-dimensional space is a \emph{residual side} if
+\begin{enumerate}
+\item[(R1)] \(X\) has at least \(14\) vertices;
+\item[(R2)] the graph excess is nonzero: \(x(X)\neq 0\);
+\item[(R3)] \(X\) has \emph{no segment factor}: for every vertex \(v\) and every linear functional
+ \(\varphi\) with \(\varphi(v)=1\) there is a vertex \(w\neq\pm v\) with \(\varphi(w)\neq0\);
+\item[(R4)] no full facet is a nontrivial join: if \(F\) is a full facet and
+ \(F=\conv(F_1\cup F_2)\) for polytopes \(F_1,F_2\), then \(\dim F_1+\dim F_2\neq 3\);
+\item[(R5)] every facet \(F\) of \(X\) has \(\sface(F)\le 79\);
+\item[(R6)] \(X\) is not a product \(A+B\) and not a free sum \(\conv(A\cup B)\) of polytopes
+ \(A\subseteq W_1\), \(B\subseteq W_2\) lying in complementary nonzero subspaces \(W_1,W_2\).
+\end{enumerate}
+The polytope \(P\) is \emph{residual} if both \(P\) and \(P^\circ\) are residual sides.
+\end{definition}
+
+Condition (R3) says that \(X\) is not
+the free sum of a segment \([-v,v]\) with the section \(X\cap\ker\varphi\); condition (R4)
+contains in particular the statement that no full facet is a pyramid. The residual regime is a
+conclusion of the recognition theorems, never a hypothesis of the main theorems.
+
+\begin{lemma}[Facets and pyramids in the residual regime]
+\label{lem:residual-facets}
+\lean{KalaiD5.CentralAt.facets_ge_of_residual, KalaiD5.ResidualSide.noFullPyramid}
+\leanok
+\uses{def:residual, lem:polar-count}
+If \(P\) is residual then \(f_4(P)\ge 14\), and no full facet of \(P\) or \(P^\circ\) is a pyramid.
+\end{lemma}
+\begin{proof}
+\leanok
+Facets of \(P\) correspond to vertices of \(P^\circ\) (Lemma~\ref{lem:polar-count}), and
+\(P^\circ\) has at least fourteen vertices by (R1). A pyramid \(\conv(\{a\}\cup R)\) over a
+three-dimensional base is a join with \(\dim\{a\}+\dim R=3\).
+\end{proof}
+
+The two recognition theorems (Theorems~\ref{thm:residual-strict} and~\ref{thm:residual-eq})
+say:
+\begin{itemize}
+\item if \(\sface(P)\le 239\), then \(P\) is residual;
+\item if \(\sface(P)=243\) and \(P\) is not a Hanner polytope, then \(P\) is residual.
+\end{itemize}
+Conversely a residual side is never Hanner (Lemma~\ref{lem:residual-not-hanner}), because
+Hanner polytopes of dimension at least two are products or free sums.
+
+\section{Rows and contracts}
+
+In the residual regime the counting results of Chapter~\ref{chap:counting} leave a finite list
+of possible pairs \((n,m)\). The \emph{rows} below are the statements excluding them.
+
+\begin{definition}[Strict rows]
+\label{def:strict-row}
+\lean{KalaiD5.StrictRow}
+\leanok
+\uses{def:residual, def:fv}
+For integers \(n,m\), the \emph{strict row} \((n,m)\) is the statement: there is no
+full-dimensional polytope \(P\), centrally symmetric about \(0\) in a five-dimensional real
+vector space, that is residual and has \(\sface(P)\le 239\), \(f_0(P)=n\) and \(f_4(P)=m\).
+\end{definition}
+
+\begin{definition}[Equality rows]
+\label{def:eq-row}
+\lean{KalaiD5.EqRow}
+\leanok
+\uses{def:residual, def:fv}
+The \emph{equality row} \((n,m)\) is the same statement with \(\sface(P)=243\) in place of
+\(\sface(P)\le 239\).
+\end{definition}
+
+\begin{definition}[The strict contracts]
+\label{def:strict-contracts}
+\lean{KalaiD5.StrictContracts}
+\leanok
+\uses{def:strict-row}
+The \emph{strict contracts} are the conjunction of the strict rows \((14,m)\) and \((m,14)\) for
+all \(m\), and of the strict rows
+\[
+ (16,16),\ (16,18),\ (16,20),\ (16,22),\ (16,24),\ (18,18),\ (18,20),\ (18,22),\ (20,20)
+\]
+together with their transposes \((m,n)\).
+\end{definition}
+
+\begin{definition}[The equality contracts]
+\label{def:eq-contracts}
+\lean{KalaiD5.EqContracts, KalaiD5.ResidualOfEq}
+\leanok
+\uses{def:eq-row}
+The \emph{equality contracts} are the conjunction of the equality rows \((14,m)\) and \((m,14)\) for
+all \(m\), and of the equality rows
+\[
+ (16,16),\ (16,18),\ (16,20),\ (16,22),\ (16,24),\ (16,26),\ (18,18),\ (18,20),\ (18,22),\
+ (18,24),\ (20,20),\ (20,22)
+\]
+together with their transposes. The \emph{residual reduction on the equality branch} is the
+statement that every full-dimensional polytope centrally symmetric about \(0\) in a
+five-dimensional space with \(\sface(P)=243\) that is not Hanner is residual.
+\end{definition}
+
+Up to transposition, the rows are exactly the pairs of even integers \(14\le n\le m\) with
+\(30\le n+m\le 40\) (strict) or \(30\le n+m\le 42\) (equality):
+\begin{center}
+\begin{tabular}{c|l|l}
+\(n\) & strict rows \((n,m)\) & additional equality rows \\ \hline
+\(14\) & \(m=16,18,\dots,26\) & \(m=28\) \\
+\(16\) & \(m=16,18,20,22,24\) & \(m=26\) \\
+\(18\) & \(m=18,20,22\) & \(m=24\) \\
+\(20\) & \(m=20\) & \(m=22\)
+\end{tabular}
+\end{center}
+The row \((14,m)\) is proved for every \(m\), which is why it is stated without a range.
+
+\section{The assembly theorems}
+
+\begin{theorem}[Bound assembly]
+\label{thm:assembly-bound}
+\lean{KalaiD5.bound_centred_of_strictContracts, KalaiD5.kalai_d5_bound_of_strictContracts}
+\leanok
+\uses{def:strict-contracts, thm:residual-strict, lem:mod-four, lem:even-ranks, cor:N-upper,
+cor:N-lower, lem:residual-facets}
+Assume the strict contracts. Then every full-dimensional polytope \(P\) centrally symmetric about
+\(0\) in a five-dimensional real vector space satisfies \(\sface(P)\ge 243\). Consequently every
+full-dimensional polytope \(P\subseteq\R^5\) centrally symmetric about some \(c\) satisfies
+\(\sface(P)\ge243\).
+\end{theorem}
+\begin{proof}
+\leanok
+Suppose \(\sface(P)<243\). Since \(\sface(P)\equiv3\pmod 4\) (Lemma~\ref{lem:mod-four}),
+\(\sface(P)\le 239\). By Theorem~\ref{thm:residual-strict}, \(P\) is residual, so
+\(n,m\ge 14\) (condition (R1) and Lemma~\ref{lem:residual-facets}). Both \(n\) and \(m\) are even
+(Lemma~\ref{lem:even-ranks}), and \(30\le n+m\le 40\) (Corollaries~\ref{cor:N-lower}
+and~\ref{cor:N-upper}). Hence \(14\le n,m\le 26\), and a finite case distinction shows that
+\((n,m)\) is one of the strict rows of Definition~\ref{def:strict-contracts}, a contradiction. For
+general \(c\), translate by \(-c\) (Lemmas~\ref{lem:centre} and~\ref{lem:affine-invariance}).
+\end{proof}
+
+\begin{theorem}[Equality assembly]
+\label{thm:assembly-equality}
+\lean{KalaiD5.equality_centred_of_eqContracts, KalaiD5.kalai_d5_equality_of_eqContracts, KalaiD5.kalai_d5_equality_std_of_eqContracts}
+\leanok
+\uses{def:eq-contracts, thm:hanner-count, lem:mod-four, lem:even-ranks, cor:N-upper, cor:N-lower,
+lem:residual-facets, lem:hanner-std}
+Assume the residual reduction on the equality branch and the equality contracts. Then a
+full-dimensional polytope \(P\) centrally symmetric about \(0\) in a five-dimensional real vector
+space has \(\sface(P)=243\) if and only if \(P\) is a Hanner polytope. Consequently, for a
+full-dimensional polytope \(P\subseteq\R^5\) centrally symmetric about \(c\), \(\sface(P)=243\) if
+and only if \(P-c\) is a Hanner polytope, if and only if \(P-c=e(H)\) for a standard Hanner
+polytope \(H\) and a linear automorphism \(e\) of \(\R^5\).
+\end{theorem}
+\begin{proof}
+\leanok
+A Hanner polytope has \(3^5=243\) faces (Theorem~\ref{thm:hanner-count}). Conversely let
+\(\sface(P)=243\) and suppose \(P\) is not Hanner. By the residual reduction \(P\) is residual, so
+\(n,m\ge14\) are even, and \(30\le n+m\le 42\) by Corollaries~\ref{cor:N-lower}
+and~\ref{cor:N-upper}. The finite case distinction now lands in one of the equality rows, a
+contradiction. The final forms follow by translation and Lemma~\ref{lem:hanner-std}.
+\end{proof}
+
+\section{How the rows are proved}
+
+Each row is proved by contradiction from a residual \(P\) with the given \((n,m)\) and
+\(\sface(P)\le 243\). It is convenient to keep the strict and equality cases together through
+the \emph{face deficit}
+\[
+ q=\tfrac14\bigl(243-\sface(P)\bigr)\in\Z_{\ge0},
+\]
+so that the strict rows have \(q\ge1\) and the equality rows have \(q=0\). Euler's relation turns
+\(q\) into a statement about the graph excesses (Chapter~\ref{chap:counting}):
+\[
+ E=x+y=240-5N-4q .
+\]
+Thus a small face count means small excess. On the other hand the global identities express
+\(E\), the number \(f_{04}\) of vertex--facet incidences, and the stress dimensions of \(P\) and
+\(Q\) through common nonnegative integer parameters (the \emph{sublevel ledger}). Local
+arguments then bound these parameters from below, facet by facet and vertex pair by vertex
+pair:
+\begin{itemize}
+\item local signatures of facets, central incidences and their capacities, exact packing
+ arguments for antipodal vertex pairs (Chapter~\ref{chap:local-incidences});
+\item square moments of ridges, costs of square two-faces, flag budgets, and the geometry of
+ \emph{sources}, the facets of combinatorial type \(\Delta_3\times\Delta_1\) (prisms over
+ tetrahedra) on an eighteen-vertex shore (Chapter~\ref{chap:local-prices}).
+\end{itemize}
+Summing the local lower bounds over the antipodal pairs of facets of a shore and comparing with
+the ledger either gives a contradiction directly, or forces \(q=0\) together with a rigid
+\emph{saturated} local profile, which is then excluded by a finer analysis of the few facets
+that carry the remaining charge. Several strict rows need no residual hypothesis beyond what
+\(\sface(P)\le 239\) gives directly; the equality rows use the residual conditions and their consequences, chiefly the
+absence of full pyramidal facets and of full facets of type \(\Delta_3\times\Delta_1\).

@@ -1,0 +1,115 @@
+\chapter{Introduction}
+\label{chap:introduction}
+
+\section{Kalai's \texorpdfstring{$3^d$}{3\^{}d} conjecture}
+
+For a convex polytope \(P\) let \(\sface(P)\) denote the number of its nonempty faces, counting
+\(P\) itself; equivalently \(\sface(P)=1+\sum_{i=0}^{\dim P-1}f_i(P)\), where \(f_i(P)\) is the
+number of \(i\)-dimensional faces. A polytope \(P\subseteq\R^d\) is \emph{centrally symmetric}
+if \(P-c=-(P-c)\) for some point \(c\), its \emph{centre}.
+
+Kalai \cite{Kalai89} conjectured that every centrally symmetric \(d\)-polytope satisfies
+\[
+ \sface(P)\ \ge\ 3^d .
+\]
+The bound is attained by the \emph{Hanner polytopes} \cite{Hanner}: starting from centred
+segments, take Cartesian products and free sums (convex hulls of the union) in complementary
+subspaces. A segment has three nonempty faces, the face count is multiplicative under products,
+and by polarity also under free sums; so every \(d\)-dimensional Hanner polytope has exactly
+\(3^d\) nonempty faces. The natural strengthening of the conjecture asserts that equality holds
+only for Hanner polytopes. The bound is elementary for \(d\le 2\), classical for \(d=3\), and
+was proved for \(d=4\) by Sanyal, Werner and Ziegler \cite{SWZ}, who also showed that the
+stronger face-vector and flag-vector versions of Kalai's conjectures fail from dimension five
+on. Stanley \cite{Stanley} proved the bound for centrally symmetric \emph{simplicial} polytopes
+in every dimension.
+
+This document is the blueprint of a complete Lean~4 formalization, built on mathlib, of the
+five-dimensional case.
+
+\begin{theorem}[Kalai's bound in dimension five]
+\label{thm:main-bound}
+\lean{KalaiD5.kalai_d5_bound}
+\leanok
+\uses{def:polytope, def:face}
+Let \(P\subseteq\R^5\) be a full-dimensional polytope that is centrally symmetric about
+\(c\in\R^5\). Then \(\sface(P)\ge 243\).
+\end{theorem}
+\begin{proof}
+\leanok
+\uses{thm:assembly-bound, thm:strict-contracts}
+The bound assembly (Theorem~\ref{thm:assembly-bound}) reduces the statement to the strict row
+contracts, which are proved in Theorem~\ref{thm:strict-contracts}.
+\end{proof}
+
+\begin{theorem}[Equality case]
+\label{thm:main-equality}
+\lean{KalaiD5.kalai_d5_equality}
+\leanok
+\uses{def:polytope, def:face, def:hanner}
+Let \(P\subseteq\R^5\) be a full-dimensional polytope that is centrally symmetric about
+\(c\in\R^5\). Then \(\sface(P)=243\) if and only if \(P-c\) is a Hanner polytope.
+\end{theorem}
+\begin{proof}
+\leanok
+\uses{thm:assembly-equality, thm:eq-contracts}
+The equality assembly (Theorem~\ref{thm:assembly-equality}) reduces the statement to the
+residual reduction on the equality branch and the equality row contracts; both are proved in
+Theorem~\ref{thm:eq-contracts}.
+\end{proof}
+
+\begin{theorem}[Equality case, standard form]
+\label{thm:main-equality-std}
+\lean{KalaiD5.kalai_d5_equality_std}
+\leanok
+\uses{def:polytope, def:face, def:std-hanner}
+Let \(P\subseteq\R^5\) be a full-dimensional polytope that is centrally symmetric about
+\(c\in\R^5\). Then \(\sface(P)=243\) if and only if there are a standard Hanner polytope
+\(H\subseteq\R^5\) and an invertible linear map \(e\colon\R^5\to\R^5\) with \(P-c=e(H)\).
+\end{theorem}
+\begin{proof}
+\leanok
+\uses{thm:main-equality, lem:hanner-std}
+Combine Theorem~\ref{thm:main-equality} with the agreement of the intrinsic and the standard
+definitions of Hanner polytopes (Lemma~\ref{lem:hanner-std}).
+\end{proof}
+
+The three statements are the formal targets. Their hypotheses use only the definitions of
+Chapter~\ref{chap:definitions}: a polytope is the convex hull of a finite set, faces are convex
+extreme subsets, and \(\sface\) counts nonempty faces. In particular every combinatorial or
+numerical object used in the proof (face numbers, flags, stresses, sign vectors) is derived
+inside the formalization from the geometric polytope.
+
+\section{Strategy}
+
+The proof follows the compact manuscript ``Kalai's \(3^d\) conjecture in dimension five: the face
+bound and its equality case''. It classifies all centrally symmetric five-polytopes with
+\(\sface(P)\le 243\). Write \(Q=P^\circ\) for the polar about the centre, \(n=f_0(P)\),
+\(m=f_0(Q)=f_4(P)\) and \(N=n+m\). The argument has three layers.
+
+\begin{enumerate}
+\item \emph{Global identities} (Chapter~\ref{chap:counting}). Euler's relation on face
+ intervals, central symmetry and the rigidity of triangulated two-skeleta give exact identities
+ among face and flag numbers. They imply \(\sface(P)\equiv 3\pmod 4\), \(30\le N\le 42\) when
+ \(\sface(P)\le 243\), and \(N\le 40\) when \(\sface(P)\le 239\).
+\item \emph{Recognition} (Chapter~\ref{chap:recognition}). Configurations with a product or
+ free-sum factor, a segment factor, a simple or simplicial shore, few vertices, a facet with many
+ faces, or a full facet that is a join are settled by lower-dimensional bounds and their
+ equality cases: such a \(P\) has \(\sface(P)\ge 243\), with equality only for Hanner polytopes.
+ What remains is the \emph{residual regime}, in which both \(P\) and \(Q\) have at least
+ fourteen vertices.
+\item \emph{Endpoints} (Chapters~\ref{chap:local-incidences}--\ref{chap:endpoints-large}). In the
+ residual regime the pair \((n,m)\) is even with \(n,m\ge 14\) and \(30\le n+m\le 42\). Each such
+ \emph{row} is excluded separately, using local inequalities for facets, ridges and vertex
+ figures, square moments and source incidences, combined with the global ledger.
+\end{enumerate}
+
+Chapter~\ref{chap:architecture} states the reduction precisely: it defines the residual regime
+and the row statements and proves that the main theorems follow from them.
+Chapter~\ref{chap:assembly} collects the proved rows into the two targets.
+
+Results from the literature that the argument uses, namely the bound and its equality case in
+dimension at most four (the bound is \cite[Theorem 1.1]{SWZ}), the infinitesimal rigidity of triangulated two-skeleta of
+polytopes \cite[Theorem 2.3]{SWZ}, Stanley's bound for simplicial polytopes \cite{Stanley} (in dimension five),
+Balinski's connectivity theorem \cite{Balinski} and the flag inequality of Kalai
+\cite[Theorem 7.1]{Kalai}, are themselves proved in the formalization (in the generality the
+argument needs); no external result is assumed.

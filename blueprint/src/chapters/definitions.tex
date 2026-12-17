@@ -1,0 +1,270 @@
+\chapter{Definitions}
+\label{chap:definitions}
+
+This chapter fixes the objects in the statements of the main theorems, exactly as they are
+formalized, and records the basic facts that make them agree with the usual notions. Unless
+stated otherwise \(V\) is a real vector space; no topology is needed for the definitions. The
+ambient space of the main theorems is \(\R^5\), realized as the Euclidean space on
+\(\mathrm{Fin}\,5\); many intermediate results are stated for an arbitrary real vector space
+\(V\) with \(\dim V=5\).
+
+\section{Polytopes and faces}
+
+\begin{definition}[Polytopes, full dimension, central symmetry]
+\label{def:polytope}
+\lean{KalaiD5.PolytopeSet, KalaiD5.FullDim, KalaiD5.CentralAt}
+\leanok
+A set \(P\subseteq V\) is a \emph{polytope} if \(P=\conv S\) for a finite set \(S\subseteq V\).
+It is \emph{full-dimensional} if its affine span is \(V\). It is \emph{centrally symmetric about}
+\(c\in V\) if the point reflection \(x\mapsto 2c-x\) maps \(P\) into \(P\).
+\end{definition}
+
+Since the point reflection is an involution, \(P\) centrally symmetric about \(c\) means
+\(2c-P=P\). A nonempty polytope has at most one centre, and the centre of a nonempty convex
+centrally symmetric set lies in it. Translating by \(-c\) turns a polytope centrally symmetric
+about \(c\) into one centrally symmetric about \(0\), i.e.\ with \(P=-P\).
+
+\begin{lemma}[Centres]
+\label{lem:centre}
+\lean{KalaiD5.CentralAt.unique, KalaiD5.CentralAt.center_mem, KalaiD5.centralAt_zero_image_sub_iff}
+\leanok
+\uses{def:polytope}
+A nonempty polytope has at most one centre of symmetry; if a nonempty convex set \(P\) is
+centrally symmetric about \(c\) then \(c\in P\); and \(P\) is centrally symmetric about \(c\) if
+and only if \(P-c\) is centrally symmetric about \(0\).
+\end{lemma}
+\begin{proof}
+\leanok
+Two centres \(c\neq c'\) make \(P\) invariant under translation by \(2(c'-c)\), which is
+impossible for a nonempty set on which every linear functional is bounded. The centre is the
+midpoint of \(x\) and \(2c-x\). The last claim is a direct computation.
+\end{proof}
+
+\begin{definition}[Faces and the face count]
+\label{def:face}
+\lean{KalaiD5.IsFaceOf, KalaiD5.Face, KalaiD5.faceCount}
+\leanok
+\uses{def:polytope}
+A \emph{face} of \(P\subseteq V\) is a convex subset \(F\subseteq P\) that is \emph{extreme}:
+if a point of the open segment between \(x,y\in P\) lies in \(F\), then \(x,y\in F\). Faces are
+the subsets themselves, ordered by inclusion. The empty set is a face of every set, and a
+convex set is a face of itself. The \emph{face count} is
+\[
+ \sface(P)=\#\{F : F \text{ a nonempty face of } P\},
+\]
+which counts \(P\) itself.
+\end{definition}
+
+Convexity in the definition of a face cannot be dropped: two opposite vertices of a square
+form an extreme set. The cardinality in the definition of \(\sface(P)\) is meaningful because a
+polytope has finitely many faces, and for polytopes the faces in this sense are exactly the
+exposed faces.
+
+\begin{lemma}[Finiteness and exposedness]
+\label{lem:finite-faces}
+\lean{KalaiD5.IsFaceOf.eq_convexHull_inter, KalaiD5.PolytopeSet.finite_face, KalaiD5.PolytopeSet.isFaceOf_iff_isExposed}
+\leanok
+\uses{def:face}
+If \(S\subseteq V\) is finite, every face \(F\) of \(\conv S\) satisfies \(F=\conv(S\cap F)\);
+hence a polytope has finitely many faces. In a finite-dimensional real normed space a subset of
+a polytope \(P\) is a face if and only if it is an exposed subset of \(P\) (the empty set
+included).
+\end{lemma}
+\begin{proof}
+\leanok
+Since \(F\) is extreme, \(\conv S\setminus F\) is convex, so \(\conv(S\setminus F)\) misses
+\(F\). A point \(x\in F\) lies on a segment \([a,b]\) with \(a\in\conv(S\cap F)\) and
+\(b\in\conv(S\setminus F)\); extremality forces \(x=a\). Thus \(F\mapsto S\cap F\) is injective
+into the power set of \(S\). For exposedness, a nonempty face of \(\conv S\) is the set of
+maximizers of a suitable linear functional, built from the finitely many points of \(S\); the
+converse holds for every convex set.
+\end{proof}
+
+\begin{definition}[Rank and face numbers]
+\label{def:rank}
+\lean{KalaiD5.Face.rank}
+\leanok
+\uses{def:face}
+The \emph{rank} of a face \(F\) is \(0\) if \(F=\varnothing\) and \(\dim\aff F+1\) otherwise.
+\end{definition}
+
+The rank shifts dimensions by one, so that the empty face has rank \(0\) and no subtraction of
+natural numbers is needed; vertices have rank \(1\), edges rank \(2\), and the facets of a
+five-polytope rank \(5\).
+
+\begin{lemma}[Rank and dimension]
+\label{lem:rank}
+\lean{KalaiD5.Face.rank_eq_zero_iff, KalaiD5.Face.rank_eq_finrank_vectorSpan_add_one}
+\leanok
+\uses{def:rank}
+A face has rank \(0\) if and only if it is empty. A nonempty face \(F\) has rank
+\(\dim\lin\{x-y : x,y\in F\}+1\).
+\end{lemma}
+\begin{proof}
+\leanok
+The affine span of \(F\) is empty exactly when \(F\) is, and otherwise its dimension is that of
+its direction, the vector span of \(F\).
+\end{proof}
+
+\begin{definition}[Face numbers and graph excess]
+\label{def:fv}
+\lean{KalaiD5.fv}
+\leanok
+\uses{def:rank}
+For \(X\subseteq V\) and \(k\in\mathbb N\) let \(f[X,k]\in\Z\) be the number of faces of \(X\) of
+rank \(k\). Thus \(f_i(X)=f[X,i+1]\); in particular \(f[X,1]\) is the number of vertices
+(extreme points) of a polytope \(X\), and \(f[P,5]=f_4(P)\) is the number of facets of a
+five-polytope \(P\).
+\end{definition}
+
+\begin{definition}[Graph excess]
+\label{def:excess}
+\lean{KalaiD5.excess}
+\leanok
+\uses{def:fv}
+The \emph{graph excess} of a five-polytope \(X\) is \(x(X)=2f_1(X)-5f_0(X)\), the sum over the
+vertices of \(\deg v-5\). It vanishes exactly when every vertex has degree five, i.e.\ when the
+vertex graph is \(5\)-regular (the polytope is simple).
+\end{definition}
+
+\begin{lemma}[Affine invariance]
+\label{lem:affine-invariance}
+\lean{KalaiD5.faceCount_image_affineEquiv}
+\leanok
+\uses{def:face}
+If \(e\) is an affine equivalence then \(\sface(e(P))=\sface(P)\).
+\end{lemma}
+\begin{proof}
+\leanok
+An affine equivalence maps convex extreme subsets of \(P\) bijectively onto those of \(e(P)\).
+\end{proof}
+
+\section{Polarity}
+
+\begin{definition}[Polar]
+\label{def:polar}
+\lean{KalaiD5.polar}
+\leanok
+The \emph{polar} of \(X\subseteq V\) is the subset
+\(X^\circ=\{\ell\in V^*:\ \ell(x)\le 1\ \text{for all}\ x\in X\}\) of the dual space.
+\end{definition}
+
+For a polytope \(P\) centred at \(0\) and full-dimensional, \(0\) is an interior (core) point,
+and \(P^\circ\) is again a full-dimensional polytope centred at \(0\) in \(V^*\). The map
+\(G\mapsto\{\ell\in P^\circ:\ \ell=1\text{ on }G\}\) is an inclusion-reversing bijection from the
+faces of \(P\) to the faces of \(P^\circ\), exchanging \(\varnothing\) and \(P\) and adding ranks to
+\(\dim V+1\).
+
+\begin{lemma}[Polar face numbers]
+\label{lem:polar-count}
+\lean{KalaiD5.natCard_rank_polar, KalaiD5.faceCount_polar}
+\leanok
+\uses{def:polar, def:fv}
+Let \(P\subseteq V\), \(\dim V=d\), be a polytope with \(0\) as a core point (every ray from \(0\)
+meets \(P\) in a point other than \(0\)). If \(j+k=d+1\), then \(P^\circ\) has as many faces of
+rank \(k\) as \(P\) has of rank \(j\). If \(P\) is full-dimensional and centrally symmetric about
+\(0\), then \(\sface(P^\circ)=\sface(P)\).
+\end{lemma}
+\begin{proof}
+\leanok
+The polar face map is a rank-reversing bijection of face lattices; on nonempty faces it matches
+the faces of \(P^\circ\) other than \(P^\circ\) with the faces of \(P\) other than \(\varnothing\), and
+swapping \(P^\circ\) with \(\varnothing\) completes the count. A full-dimensional polytope centred
+at \(0\) has \(0\) as a core point.
+\end{proof}
+
+Throughout the proof we write \(Q=P^\circ\) for a polytope \(P\) centred at \(0\). Then
+\[
+ n=f_0(P),\qquad m=f_0(Q)=f_4(P),\qquad N=n+m,\qquad x=x(P),\qquad y=x(Q),\qquad E=x+y.
+\]
+The two polytopes \(P\) and \(Q\) are called the two \emph{shores}; every statement about \(P\)
+has a polar counterpart about \(Q\).
+
+\section{Hanner polytopes}
+
+Hanner polytopes are formalized intrinsically, as subsets of a given vector space, built from
+centred segments by products and free sums in complementary subspaces.
+
+\begin{definition}[Hanner polytopes]
+\label{def:hanner}
+\lean{KalaiD5.HannerIn, KalaiD5.Hanner}
+\leanok
+The relation ``\(A\) is a Hanner polytope spanning the subspace \(W\subseteq V\)'' is the
+smallest relation such that
+\begin{enumerate}
+\item \(\{0\}\) is a Hanner polytope spanning \(\{0\}\);
+\item for \(v\neq 0\), the segment \([-v,v]\) is a Hanner polytope spanning \(\R v\);
+\item if \(A\), \(B\) are Hanner polytopes spanning subspaces \(W_1\), \(W_2\) with
+ \(W_1\cap W_2=0\), then the \emph{product} \(A+B\) and the \emph{free sum} \(\conv(A\cup B)\)
+ are Hanner polytopes spanning \(W_1+W_2\).
+\end{enumerate}
+A set \(P\subseteq V\) is a \emph{Hanner polytope} if it is a Hanner polytope spanning \(V\).
+\end{definition}
+
+The Minkowski sum \(A+B\) of sets in independent subspaces is affinely the Cartesian product
+\(A\times B\), and \(\conv(A\cup B)\) is the free sum \(A\oplus B\). The definition is geometric:
+it fixes the polytope as a subset, not only its combinatorial type. The classical definition
+is the following standard family, up to invertible linear maps.
+
+\begin{definition}[Standard Hanner polytopes]
+\label{def:std-hanner}
+\lean{KalaiD5.StdHanner, KalaiD5.finAppendLinearEquiv}
+\leanok
+The standard Hanner polytopes \(H\subseteq\R^n\) are defined recursively: \(\{0\}\subseteq\R^0\);
+\([-1,1]\subseteq\R^1\); and, for standard Hanner polytopes \(A\subseteq\R^n\) and
+\(B\subseteq\R^m\), the product \(A\times B\) and the free sum
+\(\conv\bigl((A\times\{0\})\cup(\{0\}\times B)\bigr)\), both in \(\R^n\times\R^m=\R^{n+m}\).
+\end{definition}
+
+\begin{lemma}[Agreement of the two definitions]
+\label{lem:hanner-std}
+\lean{KalaiD5.hanner_iff_exists_stdHanner, KalaiD5.hanner_iff_exists_stdHanner_five, KalaiD5.hanner_image_linearEquiv_iff}
+\leanok
+\uses{def:hanner, def:std-hanner}
+Being a Hanner polytope is invariant under linear equivalences, and \(P\subseteq V\) is a Hanner
+polytope if and only if \(P=e(H)\) for a standard Hanner polytope \(H\subseteq\R^n\) and a linear
+equivalence \(e\colon\R^n\to V\). If \(\dim V=5\) then necessarily \(n=5\).
+\end{lemma}
+\begin{proof}
+\leanok
+Induction on the definitions. Linear injections map Hanner polytopes spanning \(W\) to Hanner
+polytopes spanning the image of \(W\). Conversely, a Hanner polytope spanning \(W\) is the
+image of a standard one under an injective linear map onto \(W\), obtained by gluing the maps
+of the two factors along \(\R^n\times\R^m\cong\R^{n+m}\).
+\end{proof}
+
+\begin{lemma}[Basic properties]
+\label{lem:hanner-basic}
+\lean{KalaiD5.Hanner.polytopeSet, KalaiD5.Hanner.fullDim, KalaiD5.Hanner.centralAt, KalaiD5.Hanner.polar, KalaiD5.hanner_polar_iff, KalaiD5.HannerIn.exists_decomp_of_two_le_finrank}
+\leanok
+\uses{def:hanner, def:polar}
+A Hanner polytope in \(V\) is a full-dimensional polytope centrally symmetric about \(0\). If
+\(V\) is finite-dimensional and \(P\) is a polytope with \(0\in P\), then \(P^\circ\) is Hanner if
+and only if \(P\) is. A Hanner polytope spanning a subspace of dimension at least two is a product
+or a free sum of Hanner polytopes spanning nonzero complementary subspaces of it.
+\end{lemma}
+\begin{proof}
+\leanok
+Induction on the definition; the polar of a product is the free sum of the polars and vice versa.
+\end{proof}
+
+\begin{theorem}[Face count of Hanner polytopes]
+\label{thm:hanner-count}
+\lean{KalaiD5.faceCount_prod, KalaiD5.faceCount_freeSum, KalaiD5.Hanner.faceCount_eq, KalaiD5.faceCount_eq_243_of_hanner}
+\leanok
+\uses{def:hanner, lem:polar-count, lem:hanner-std}
+For arbitrary sets, \(\sface(A\times B)=\sface(A)\,\sface(B)\). For polytopes \(A\), \(B\) having \(0\)
+as a core point, \(\sface(A\oplus B)=\sface(A)\,\sface(B)\). Consequently a Hanner polytope in
+\(V\) has \(3^{\dim V}\) nonempty faces; in particular, if \(P-c\) is a Hanner polytope in \(\R^5\)
+then \(\sface(P)=243\).
+\end{theorem}
+\begin{proof}
+\leanok
+The nonempty faces of \(A\times B\) are the products of nonempty faces. The free sum is the polar
+of the product of the polars, and polarity preserves \(\sface\)
+(Lemma~\ref{lem:polar-count}). A segment has three nonempty faces; induct on the standard
+family and transport by Lemma~\ref{lem:hanner-std} and affine invariance.
+\end{proof}
+
+This proves the ``if'' direction of the equality case directly. All the work of the proof is in
+the bound and the ``only if'' direction.
